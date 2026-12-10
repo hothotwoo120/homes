@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Inventory & Storage Locator</title>
+<style>
+:root{--ink:#202522;--muted:#69736d;--line:#e2e8e3;--green:#dcecdf;--green-ink:#245b37;--paper:#f5f7f5;--white:#fff;--accent:#477b59;--shadow:0 3px 14px rgba(25,45,32,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.head-inner{max-width:1400px;margin:auto;padding:18px 24px 14px}
+h1{font-size:27px;line-height:1.2;margin:0 0 5px;text-align:center}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;margin-bottom:15px}
+nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+nav a{color:#34463a;text-decoration:none;font-weight:600;font-size:14px}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+main{max-width:1400px;margin:24px auto;padding:0 22px 50px}
+.search-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px;box-shadow:var(--shadow)}
+.search-row{display:flex;gap:10px;align-items:center}
+.search-row input{flex:1;min-width:150px}
+input,select,textarea{font:inherit;border:1px solid #cfd8d1;border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b6d8bf;border-color:var(--accent)}
+button,.button{border:0;border-radius:8px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;font:inherit}
+button:hover,.button:hover{filter:brightness(.95)}
+button.secondary{background:#edf3ee;color:#2c5137;border:1px solid #d6e3d8}
+button.danger{background:#fff0ef;color:#9d3028;border:1px solid #f0d0cd}
+button.small{padding:6px 10px;font-size:13px}
+.hint{font-size:12px;color:var(--muted);margin:8px 2px 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 15px;min-width:125px}
+.stat b{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
+.section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:150px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+h2{font-size:21px;margin:0}h3{font-size:17px;margin:0}
+.room-note{color:var(--muted);font-size:13px;margin:4px 0 0}
+.storage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.storage-card{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fcfdfc}
+.storage-card h3{margin-bottom:4px}
+.storage-card p{font-size:13px;color:var(--muted);margin:0 0 8px}
+.storage-card .count{font-size:12px;color:var(--green-ink);font-weight:600}
+.table-wrap{overflow-x:auto}
+.priority-controls{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 2px}
+.priority-controls label{display:flex;flex-direction:column;gap:5px;min-width:min(280px,100%);font-size:13px;font-weight:600;color:#47534b}
+.priority-controls select{min-width:280px;max-width:100%;font-weight:400}
+@media(max-width:700px){.priority-controls,.priority-controls label,.priority-controls select{width:100%;min-width:0}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--green);color:var(--green-ink);text-align:left;padding:11px 12px;white-space:nowrap}
+th.sortable{cursor:pointer;user-select:none}th.sortable:hover{background:#cfe3d2}th.sortable button{all:unset;display:block;width:100%;cursor:pointer;font:inherit;font-weight:700;color:inherit}th.sortable button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}.sort-indicator{font-size:11px;margin-left:5px;opacity:.8}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#fafcfb}
+tbody tr:hover{background:#f0f6f1}
+.location{font-weight:600}
+.sub{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.tag{display:inline-block;background:#eef3ef;border-radius:20px;padding:3px 8px;font-size:12px;margin:2px 3px 2px 0}
+.result-count{font-size:13px;color:var(--muted);margin:10px 0}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(20,30,23,.45);z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal{background:#fff;border-radius:14px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 15px 50px rgba(0,0,0,.2)}
+.modal h2{margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:600;color:#47534b}
+textarea{min-height:82px;resize:vertical}
+.modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:17px;flex-wrap:wrap}
+a{color:#27643d}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.highlight{background:#fff1b8;padding:0 2px;border-radius:3px}
+@media(max-width:700px){.head-inner{padding:14px 12px}h1{font-size:22px}nav{gap:12px}main{padding:0 12px 35px}.section{padding:14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.search-row{flex-direction:column;align-items:stretch}.search-row button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head-inner">
+  <h1>Home Inventory &amp; Storage Locator</h1>
+  <div class="subtitle">Find what you own, and exactly where you stored it.</div>
+  <nav>
+   <a href="#search">搜尋</a><a href="#rooms">房間 &amp; 收納</a><a href="#inventory">All Items</a><a href="#data-guide">Data &amp; Sync Guide</a><a href="#backup">Backup &amp; Manage</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="search-panel" id="search">
+  <div class="search-row">
+   <input id="searchInput" type="search" placeholder="搜尋物品、容器、房間、層架、備註或關鍵字…" aria-label="搜尋庫存">
+   <select id="roomFilter" aria-label="Filter by room"><option value="">All rooms</option></select>
+   <button class="secondary" id="clearSearch">Clear</button>
+  </div>
+  <div class="hint">搜尋支援英文和中文關鍵字。可試試 “旅行”, “pillow”, “不鏽鋼架”, “米色鐵架”, “藥品” or a container name.</div>
+  <div class="result-count" id="resultCount" aria-live="polite"></div>
+  <div id="searchResults"></div>
+ </section>
+
+ <div class="stats">
+  <div class="stat"><b id="itemTotal">0</b><span>Inventory entries</span></div>
+  <div class="stat"><b id="roomTotal">0</b><span>Rooms / areas</span></div>
+  <div class="stat"><b id="storageTotal">0</b><span>Storage locations</span></div>
+ </div>
+
+ <section class="section" id="inventory">
+  <div class="section-head"><div><h2>All Items</h2><p class="room-note">Your complete inventory list. Cabinet and shelf are shown together.</p></div>
+   <button class="secondary" id="addItemBottom">＋ Add item</button>
+  </div>
+  <div class="priority-controls" aria-label="Choose which inventory groups appear first">
+   <label>Room first
+    <select id="roomPriority" aria-label="Choose room to list first"><option value="">No priority — default order</option></select>
+   </label>
+   <label>Cabinet / Shelf first
+    <select id="shelfPriority" aria-label="Choose cabinet and shelf to list first"><option value="">No priority — default order</option></select>
+   </label>
+  </div>
+  <p class="hint">Choose a room or cabinet/shelf combination to move matching items to the top. You can use both priorities together; table-heading sorting still works within each group.</p>
+  <div class="table-wrap" id="allInventory"></div>
+ </section>
+
+<section class="section" id="rooms">
+  <div class="section-head"><div><h2>房間 &amp; 收納</h2><p class="room-note">Browse by room, then identify the cabinet, shelf, level and container.</p></div>
+   <button id="addItemTop">＋ Add item</button>
+  </div>
+  <div id="roomSections"></div>
+ </section>
+
+ <section class="section" id="data-guide">
+  <div class="section-head"><div><h2>Data Storage, Device Differences &amp; Solutions</h2><p class="room-note">Why inventory changes on one device may not appear on another, and how to transfer or protect your entries.</p></div></div>
+  <h3>1. Why are my new entries only showing on my MacBook?</h3>
+  <p>This inventory page saves changes in the browser's <strong>localStorage</strong>. That storage belongs to the particular browser and device profile being used. It is not automatically synchronized through Google Drive.</p>
+  <ul>
+   <li>Entries added on your MacBook are saved in that MacBook's browser storage.</li>
+   <li>Your iPhone has separate browser storage, so it will not automatically receive those entries.</li>
+   <li>Even on the same device, different browsers or browser profiles may have separate saved data.</li>
+   <li>Saving or opening the HTML file in Google Drive does not turn localStorage into shared cloud storage.</li>
+  </ul>
+  <h3>2. How to transfer the latest inventory to another device</h3>
+  <ol>
+   <li>On the device that has the latest inventory, open this page in the browser where the entries are visible.</li>
+   <li>Go to <strong>Backup &amp; Manage</strong> and choose <strong>Export backup (JSON)</strong>.</li>
+   <li>Transfer the downloaded <code>home-inventory-backup.json</code> file to the other device using AirDrop, iCloud Drive, or another file-transfer method.</li>
+   <li>Open the inventory HTML on the receiving device in a browser that runs the page's JavaScript.</li>
+   <li>Choose <strong>Import backup</strong>, select the JSON file, and confirm the replacement of the current list.</li>
+  </ol>
+  <p><strong>Important:</strong> Import replaces the receiving device's current inventory list with the backup list. Export a backup of the receiving device first if it contains entries you want to keep.</p>
+  <h3>3. Why might Import backup do nothing in Google Drive?</h3>
+  <p>Google Drive's file preview is not the same as opening the HTML as a normal interactive web page. Preview environments may restrict or fail to run page JavaScript and file-selection controls. This inventory's Import backup button relies on a browser file picker, so the click may appear to do nothing in Drive preview.</p>
+  <p>Also, the Import backup control opens a file chooser; it does not automatically search Google Drive for a backup. You must select the JSON file yourself.</p>
+  <h3>4. What to do if Import backup does not respond</h3>
+  <ol>
+   <li>Download the HTML file from Google Drive to the device instead of using Drive's preview.</li>
+   <li>Open the downloaded HTML in a regular browser page that supports JavaScript and local file selection, rather than inside the Drive preview.</li>
+   <li>Try the Import backup control again and select the JSON backup from the device's Files / Downloads location.</li>
+   <li>If the file picker still does not appear, try another supported browser or a trusted web-hosted copy of the HTML. Browser and iOS file-opening behavior can vary.</li>
+   <li>Keep the JSON backup file. It is the portable copy of your inventory data and can be imported again if needed.</li>
+  </ol>
+  <h3>5. How to keep MacBook and iPhone automatically synchronized</h3>
+  <p>The current version does <strong>not</strong> provide automatic cross-device synchronization. Google Drive stores the HTML file, but it does not synchronize the browser's localStorage data. Automatic synchronization would require changing the app to use a shared cloud database or a suitable sync service, with the necessary setup and access controls.</p>
+  <p class="hint">Recommended routine: export a JSON backup after making a substantial batch of changes, and keep a dated copy in a safe location. Do not rely on the HTML file alone as a backup of edits stored in a browser.</p>
+ </section>
+
+ <section class="section" id="backup">
+  <div class="section-head"><div><h2>Backup &amp; Manage</h2></div></div>
+  <p class="room-note">Your edits are saved in this browser on this device. Export a backup regularly, especially before clearing browser data or changing computers.</p>
+  <div class="toolbar" style="margin-top:14px">
+   <button id="exportBtn">Export backup (JSON)</button>
+   <button class="secondary" id="csvBtn">Export item list (CSV)</button>
+   <label class="button" style="background:#edf3ee;color:#2c5137;border:1px solid #d6e3d8">Import backup <input id="importFile" type="file" accept=".json,application/json" hidden></label>
+   <button class="secondary" id="resetBtn">Restore original list</button>
+  </div>
+  <p class="hint">The exported JSON file includes your inventory edits. Keep it somewhere safe. This first version records text details and product links; room and cabinet photos can be added in a later step.</p>
+ </section>
+</main>
+<footer>Home Inventory &amp; Storage Locator · Editable personal inventory</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <h2 id="modalTitle">Add inventory item</h2>
+  <form id="itemForm">
+   <div class="form-grid">
+    <div class="field full"><label for="fName">Item name *</label><input id="fName" required></div>
+    <div class="field"><label for="fRoom">Room / area *</label><input id="fRoom" list="roomOptions" required><datalist id="roomOptions"></datalist></div>
+    <div class="field"><label for="fStorage">Cabinet / closet / storage unit</label><input id="fStorage" list="storageOptions"><datalist id="storageOptions"></datalist></div>
+    <div class="field"><label for="fContainer">Container / bag / box / folder</label><input id="fContainer"></div>
+    <div class="field"><label for="fShelf">Shelf / level / position / filename</label><input id="fShelf"></div>
+    <div class="field full"><label for="fUrl">Product website / reference URL</label><input id="fUrl" type="url" placeholder="https://…"></div>
+    <div class="field full"><label for="fNotes">Notes / care instructions / quantity</label><textarea id="fNotes"></textarea></div>
+   </div>
+   <div class="modal-actions">
+    <div><button type="button" class="danger" id="deleteItem" style="display:none">Delete item</button></div>
+    <div class="toolbar"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit">Save item</button></div>
+   </div>
+  </form>
+ </div>
+</div>
+
+<script>
+const initialItems = [
+ {
+  "id": "i2",
+  "name": "燙衣服用被單(s)",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "扁塑膠盒",
+  "shelf": "第一層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i3",
+  "name": "熨斗",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "原裝盒子",
+  "shelf": "第一層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i4",
+  "name": "Tiffany, Hokkaido document, Myanmar Document， 酒杯(5)",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "紅紙盒, 酒杯箱子",
+  "shelf": "頂層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i5",
+  "name": "工具箱，油漆/建材",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "塑膠盒內(無蓋)",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i6",
+  "name": "原始馬桶坐墊 2個",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "馬桶蓋紙盒 and 工具盒",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i7",
+  "name": "油漆，建材",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "Under shelf / floor",
+  "shelf": "米色鐵架下方地板",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i8",
+  "name": "飛機旅行拖鞋",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "白色紙袋",
+  "shelf": "第一層（吧台椅 前方）",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i9",
+  "name": "旅行箱綁帶 (2條)，Thule 手提行李背帶 (1條)，行李箱",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "微熱山丘直立袋",
+  "shelf": "頂層",
+  "url": "",
+  "notes": "旅行箱綁帶 (2條)，Thule 手提行李背帶 (1條) 在 微熱山丘直立袋"
+ },
+ {
+  "id": "i10",
+  "name": "旅行用品，鎖，tag",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "方塊塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i11",
+  "name": "旅行用品，lotion, oil …",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "無蓋藍色籃子",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i12",
+  "name": "飛機旅行包",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "透明塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i16",
+  "name": "軟塑膠袋，保溫袋",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "大綠色軟袋",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i17",
+  "name": "大型紙袋",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "深色紙袋",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i18",
+  "name": "小型紙袋，包裹填充物",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "塑膠盒",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i20",
+  "name": "衣物保護袋",
+  "room": "Liz Room",
+  "storage": "衣櫃左",
+  "container": "White/red bag (hanging)",
+  "shelf": "Hanging",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i21",
+  "name": "毛巾",
+  "room": "Liz Room",
+  "storage": "衣櫃左",
+  "container": "塑膠盒",
+  "shelf": "上層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i22",
+  "name": "床單",
+  "room": "Liz Room",
+  "storage": "衣櫃左",
+  "container": "塑膠盒",
+  "shelf": "上層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i23",
+  "name": "藥品",
+  "room": "客廳",
+  "storage": "客廳高櫃",
+  "container": "小藍耳塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i24",
+  "name": "藥品",
+  "room": "客廳",
+  "storage": "客廳高櫃",
+  "container": "綠耳塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i25",
+  "name": "口罩，面紙，濕紙巾，油類，外擦，白花油",
+  "room": "客廳",
+  "storage": "客廳高櫃",
+  "container": "藍耳塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i26",
+  "name": "口腔護理，牙刷，牙套，牙線，Polident，藥浴包",
+  "room": "客廳",
+  "storage": "客廳高櫃",
+  "container": "藍耳塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i27",
+  "name": "眼鏡 (4)，眼睛布，吊牌",
+  "room": "客廳",
+  "storage": "客廳高櫃",
+  "container": "有耳塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i28",
+  "name": "3C，硬碟，白色 Apple Mouse，LCD cleaning",
+  "room": "客廳",
+  "storage": "客廳高櫃",
+  "container": "無耳塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i29",
+  "name": "消毒噴霧",
+  "room": "客廳",
+  "storage": "客廳高櫃",
+  "container": "舊透明塑膠盒",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i15",
+  "name": "景泰藍鐘 (2個)",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "透明塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i30",
+  "name": "咖啡",
+  "room": "廚房",
+  "storage": "爐台上櫃-右",
+  "container": "",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i31",
+  "name": "調味料",
+  "room": "廚房",
+  "storage": "爐台上櫃-左",
+  "container": "",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i32",
+  "name": "筷子、調羹、叉子",
+  "room": "廚房",
+  "storage": "Counter抽屜 1",
+  "container": "",
+  "shelf": "",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i33",
+  "name": "洗滌用品 - 菜瓜布, 魔術海綿 ， bottole brush,",
+  "room": "廚房",
+  "storage": "水槽下櫃",
+  "container": "散裝左邊",
+  "shelf": "下櫃",
+  "url": "",
+  "notes": "左邊"
+ },
+ {
+  "id": "i35",
+  "name": "玻璃杯",
+  "room": "廚房",
+  "storage": "黑櫃-下層",
+  "container": "",
+  "shelf": "",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i13",
+  "name": "飛機旅行包",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "灰色塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i14",
+  "name": "飛機牙刷，浴帽，襪子，眼罩，肥皂",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "灰色塑膠盒",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i36",
+  "name": "Smart Lock BLE setup",
+  "room": "文件",
+  "storage": "Google Drive",
+  "container": "Pavilion > Smart Home > Doorlock",
+  "shelf": "SmartHome.pages",
+  "url": "",
+  "notes": "Google Drive account: popifijord"
+ },
+ {
+  "id": "i1795068042544",
+  "name": "LaGourmet Pressure Cooker User Manual",
+  "room": "文件",
+  "storage": "Google Drive",
+  "container": "Pavilion > HomeInventory > PressureCooker",
+  "shelf": "Pressure-Cooker-4L-PC40.pdf",
+  "url": "https://www.lagourmet.com.my/wp-content/uploads/2025/12/Pressure-Cooker-4L-PC40.pdf",
+  "notes": "Google Drive account: popifijord"
+ },
+ {
+  "id": "i1795069665016",
+  "name": "White cake stand, 白色蛋糕台",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "",
+  "shelf": "第一層（吧台椅 前方）",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795073760516",
+  "name": "塑膠容器  plastic container  -  塑膠盒 塑膠罐 塑膠瓶 塑膠水壺 塑膠容器",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "Bally Bag, UnderAmur Bag, 黑紙盒 ... 等等",
+  "shelf": "第二層",
+  "url": "",
+  "notes": "各種 塑膠製品 塑膠容器 塑膠瓶 塑膠罐"
+ },
+ {
+  "id": "i1795074192864",
+  "name": "飲品 - 龜鹿 (2) ，養生飲(2)， 水 water (2), 葡萄酒 wine (2)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第三層",
+  "container": "玻璃瓶",
+  "shelf": "下層",
+  "url": "",
+  "notes": "靠最右邊"
+ },
+ {
+  "id": "i1795075975867",
+  "name": "雙面膠帶 Double-sided tape",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "粉紅色  Pavilion 長扁型 餅乾盒",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795076492211",
+  "name": "飲品 飲料 - 茶 tea,  咖啡 coffee (未開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第三層",
+  "container": "透明塑膠盒",
+  "shelf": "下層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795076686847",
+  "name": "飲品 飲料 - 茶 tea, 咖啡 coffee (開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "塑膠盒 2 個",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795077176772",
+  "name": "零食 (開封) , 茶(開封), 花椰菜 種子 (seed)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "中型 塑膠盒",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795077596819",
+  "name": "飲品 飲料 - 咖啡 coffee (開封)",
+  "room": "廚房",
+  "storage": "爐台上櫃-右",
+  "container": "",
+  "shelf": "下層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795077797786",
+  "name": "濾紙 - 飲品 飲料 / 茶 tea, 咖啡 coffee 的 濾紙",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "小塑膠盒",
+  "shelf": "中層",
+  "url": "",
+  "notes": "免洗 餐具"
+ },
+ {
+  "id": "i1795079235245",
+  "name": "乾貨 - 黃豆  soybean, 黑豆, 扁豆 Lentil",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "各自裝罐",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795080455899",
+  "name": "廚房工具 kitchen tools: 大剪刀 scissors (2), 開罐器 opener, 開酒器 red wine",
+  "room": "廚房",
+  "storage": "Counter抽屜 1",
+  "container": "洞洞 工具桶",
+  "shelf": "上層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795080568481",
+  "name": "剪刀 scissors",
+  "room": "客廳",
+  "storage": "客廳檯面 右側",
+  "container": "玻璃缸",
+  "shelf": "檯面",
+  "url": "",
+  "notes": "黃色 剪刀柄"
+ },
+ {
+  "id": "i1795080876296",
+  "name": "白米 Rice (開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "藍色蓋 圓身桶",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795081029011",
+  "name": "乾貨 - 燕麥 oats  (未開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "白色紙袋",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795081659405",
+  "name": "飲品 飲料 調味 - 龍眼蜜 蜂蜜 honey, 紅酒醋 red wine vinegar (開封)",
+  "room": "廚房",
+  "storage": "爐台上櫃-左",
+  "container": "原裝 玻璃瓶",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795081854237",
+  "name": "調味品 調味料 乾貨 - 太白粉 (開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "橘色蓋 塑膠圓桶",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795082411933",
+  "name": "調味料 調味品 乾貨 - 鹽 salt (開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "透明圓罐",
+  "shelf": "中層",
+  "url": "",
+  "notes": "旋轉 鹽罐 放 廚房"
+ },
+ {
+  "id": "i1795082484416",
+  "name": "調味料 調味品 乾貨 - 鹽 salt (開封) （2）",
+  "room": "廚房",
+  "storage": "爐台上櫃-左",
+  "container": "旋轉鹽罐 & 透明小圓罐",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795082592732",
+  "name": "調味料 調味品 乾貨 - 糖 sugar (未開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "白色紙袋",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795082703265",
+  "name": "調味料 調味品 乾貨 - 糖 sugar (開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "綠蓋 塑膠圓桶",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795082821030",
+  "name": "調味料 調味品 乾貨 - 糖 sugar (開封)",
+  "room": "廚房",
+  "storage": "爐台上櫃-左",
+  "container": "圓塑膠罐",
+  "shelf": "第三層",
+  "url": "",
+  "notes": "其他 糖 在 客廳下櫃"
+ },
+ {
+  "id": "i1795083195360",
+  "name": "調味料 調味品 乾貨 - 日本 :  海苔 seaweed, 湯包, 柴魚，鹽昆布",
+  "room": "廚房",
+  "storage": "爐台上櫃-右",
+  "container": "塑膠盒",
+  "shelf": "第三層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795083524925",
+  "name": "洗滌 laundry - 漂白 bleach",
+  "room": "廚房",
+  "storage": "洗衣機",
+  "container": "原裝黃色塑膠罐",
+  "shelf": "",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795083603207",
+  "name": "殺蟲 Insect Control",
+  "room": "廚房",
+  "storage": "水槽下櫃",
+  "container": "原裝 噴頭罐",
+  "shelf": "下櫃",
+  "url": "",
+  "notes": "右邊"
+ },
+ {
+  "id": "i1795083956054",
+  "name": "飲品飲料 器材 -  茶 tea, 咖啡 coffee （2）",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "深紫 Bally 紙袋",
+  "shelf": "頂層",
+  "url": "",
+  "notes": "French Coffee Maker, Ito Tea Set, 不鏽鋼 鹽罐 salt shaker，不鏽鋼 spice container"
+ },
+ {
+  "id": "i1795084136453",
+  "name": "器材 - 康普茶 恐怖茶 Komucha",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "",
+  "shelf": "頂層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795084369217",
+  "name": "垃圾袋 - 回收袋， 夾鏈袋",
+  "room": "廚房",
+  "storage": "水槽下櫃",
+  "container": "黑色紙盒",
+  "shelf": "下櫃",
+  "url": "",
+  "notes": "黑色紙盒(中間後面)， 回收袋 (漂白水後面)"
+ },
+ {
+  "id": "i1795084558416",
+  "name": "洗碗精",
+  "room": "廚房",
+  "storage": "水槽下櫃",
+  "container": "原裝塑膠罐",
+  "shelf": "下櫃",
+  "url": "",
+  "notes": "大號 - 中間後面"
+ },
+ {
+  "id": "i1795084629415",
+  "name": "洗菜 籃子",
+  "room": "廚房",
+  "storage": "水槽下櫃",
+  "container": "",
+  "shelf": "下櫃",
+  "url": "",
+  "notes": "中間 前面"
+ },
+ {
+  "id": "i1795084774134",
+  "name": "麵 - 麵條 noddle, Ramen (開封)",
+  "room": "客廳",
+  "storage": "客廳右下櫃-第二層",
+  "container": "原裝紙盒",
+  "shelf": "中層",
+  "url": "",
+  "notes": "風乾拉麵"
+ },
+ {
+  "id": "i1795086434037",
+  "name": "餐桌 - 餐墊 placemats （2）",
+  "room": "Storage Room",
+  "storage": "不鏽鋼架",
+  "container": "",
+  "shelf": "第二層",
+  "url": "",
+  "notes": "灰色 塑膠"
+ },
+ {
+  "id": "i1795086526419",
+  "name": "免洗 一次性 產品 - 紙杯 paper cups (多個)",
+  "room": "廚房",
+  "storage": "Counter抽屜 1",
+  "container": "",
+  "shelf": "上層",
+  "url": "",
+  "notes": "白色紙杯 後面"
+ },
+ {
+  "id": "i1795086688585",
+  "name": "廚房用品 - 隔熱 手套 kitchen glove ， 保潔膜 food wrap",
+  "room": "廚房",
+  "storage": "Counter下櫃-上層",
+  "container": "圓塑膠 大型桶",
+  "shelf": "上層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795093356072",
+  "name": "廚房工具 kitchen tools: 削皮 peeler， pizza cutter",
+  "room": "廚房",
+  "storage": "Counter下櫃-上層",
+  "container": "馬克杯",
+  "shelf": "",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795093797536",
+  "name": "廚房工具 kitchen tools: 封袋夾",
+  "room": "廚房",
+  "storage": "爐台上櫃-左",
+  "container": "無蓋 塑膠盒",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795094109849",
+  "name": "食物 容器 food container - 玻璃材質 glass material （大型 / big)",
+  "room": "廚房",
+  "storage": "Counter抽屜 1",
+  "container": "",
+  "shelf": "Counter抽屜 1",
+  "url": "",
+  "notes": "玻璃 Plastic"
+ },
+ {
+  "id": "i1795094203148",
+  "name": "食物 容器 - 鋼碗 韓國碗 鋼盆",
+  "room": "廚房",
+  "storage": "Counter抽屜 1",
+  "container": "",
+  "shelf": "上層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795094411663",
+  "name": "鍋 pots (5)",
+  "room": "廚房",
+  "storage": "Counter下櫃-下層",
+  "container": "",
+  "shelf": "下層",
+  "url": "",
+  "notes": "Le Creuset(2), French Oven (blue), spaghetti tall pot，牛頭小鋼鍋"
+ },
+ {
+  "id": "i1795094897477",
+  "name": "免洗 一次性 產品 - 濕巾 筷子 塑膠調羹",
+  "room": "廚房",
+  "storage": "爐台上櫃-左",
+  "container": "無蓋 透明方形籃子",
+  "shelf": "中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795095332107",
+  "name": "食物 容器 food container - 常用 中型",
+  "room": "廚房",
+  "storage": "爐台上櫃-左",
+  "container": "",
+  "shelf": "爐台上櫃-左 中層",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i34",
+  "name": "鍋子",
+  "room": "廚房",
+  "storage": "Counter下櫃-上層",
+  "container": "",
+  "shelf": "",
+  "url": "",
+  "notes": ""
+ },
+ {
+  "id": "i1795136660030",
+  "name": "電鍋 rice cooker， 壓力鍋 pressure cooker",
+  "room": "Storage Room",
+  "storage": "米色鐵架",
+  "container": "",
+  "shelf": "第二層",
+  "url": "",
+  "notes": ""
+ }
+];
+// Room/storage directory: spaces remain visible even before any items are entered.
+const roomStructure = {
+ "廚房": [
+  {name:"爐台上櫃-左",detail:""},
+  {name:"爐台上櫃-右",detail:""},
+  {name:"冰箱上櫃",detail:""},
+  {name:"水槽下櫃",detail:""},
+  {name:"Counter下櫃-上層",detail:""},
+  {name:"Counter下櫃-下層",detail:""},
+  {name:"Counter抽屜 1",detail:""},
+  {name:"Counter抽屜 2",detail:""},
+  {name:"Counter抽屜 3",detail:""},
+  {name:"黑櫃-上層",detail:""},
+  {name:"黑櫃-下層",detail:""}
+ ],
+ "主臥": [
+  {name:"上櫃",detail:"2 levels"},
+  {name:"下櫃",detail:"3 levels"}
+ ],
+ "Storage Room": [
+  {name:"不鏽鋼架",detail:"頂層 · 第一層 · 第二層 · 第三層 · 底部地板"},
+  {name:"米色鐵架",detail:"頂層 · 第一層 · 第二層 · 第三層"}
+ ],
+ "Liz Room": [
+  {name:"衣櫃左",detail:""},
+  {name:"衣櫃右",detail:""},
+  {name:"衣櫃右抽屜上",detail:""},
+  {name:"衣櫃右抽屜下",detail:""},
+  {name:"衣櫃右底層",detail:""}
+ ],
+ "文件": [
+  {name:"Storages",detail:"External and attached storage devices"},
+  {name:"Google Drive",detail:"Cloud storage"},
+  {name:"Apple File",detail:"Apple Files / iCloud locations"},
+  {name:"Local Folder",detail:"Folders stored on this device"}
+ ],
+ "客廳": [
+  {name:"客廳右上櫃-上層",detail:""},
+  {name:"客廳右上櫃-下層",detail:""},
+  {name:"客廳右下櫃-第一層",detail:""},
+  {name:"客廳右下櫃-第二層",detail:""},
+  {name:"客廳右下櫃-第三層",detail:""},
+  {name:"客廳高櫃",detail:""},
+  {name:"電視上櫃 左1-上層",detail:""},
+  {name:"電視上櫃 左1-下層",detail:""},
+  {name:"電視上櫃 左2-上層",detail:""},
+  {name:"電視上櫃 左2-下層",detail:""},
+  {name:"電視上櫃 左3-上層",detail:""},
+  {name:"電視上櫃 左3-下層",detail:""},
+  {name:"電視抽屜 左1",detail:""},
+  {name:"電視抽屜 左2",detail:""},
+  {name:"電視抽屜 左3",detail:""},
+  {name:"電視抽屜 左4",detail:""}
+ ]
+};
+const STORAGE_KEY="homeInventory_v2";
+let items;
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+ if(Array.isArray(saved)){
+  items=saved;
+  // Add newly introduced starter records once, while preserving existing edits.
+  const known=new Set(items.map(x=>x.id));
+  initialItems.forEach(x=>{if(!known.has(x.id))items.push({...x});});
+ }else items=initialItems.map(x=>({...x}));
+}catch(e){items=initialItems.map(x=>({...x}));}
+// Remove Jean Perry Memory Pillow from starter data and any previously saved browser inventory.
+items=items.filter(x=>x.id!=="i1" && x.name!=="Jean Perry Memory Pillow");
+// Remove obsolete Storage Room Tall Closet and the old shelf-rack grouping from 客廳.
+items=items.filter(x=>!(x.room==="Storage Room"&&x.storage==="Tall Closet") && !((x.room==="客廳"||x.room==="Living Room")&&x.storage==="Shelves – steel and cream"));
+// Apply storage-name updates to both starter records and previously saved browser data.
+items.forEach(x=>{
+ if(x.room==="Living Room")x.room="客廳";
+ if(x.room==="Master")x.room="主臥";
+ if(x.room==="Kitchen")x.room="廚房";
+ if(x.room==="廚房"){
+  const kitchenNames={"Counter抽屜-上層":"Counter抽屜 1","Counter抽屜-中層":"Counter抽屜 2","Counter抽屜-下層":"Counter抽屜 3","上櫃左":"爐台上櫃-左","上櫃右":"爐台上櫃-右","上櫃-左":"爐台上櫃-左","上櫃-右":"爐台上櫃-右","下櫃上層":"Counter下櫃-上層","下櫃下層":"Counter下櫃-下層","下櫃-上層":"Counter下櫃-上層","下櫃-下層":"Counter下櫃-下層","抽屜上層":"Counter抽屜 1","抽屜中層":"Counter抽屜 2","抽屜下層":"Counter抽屜 3","抽屜-上層":"Counter抽屜 1","抽屜-中層":"Counter抽屜 2","抽屜-下層":"Counter抽屜 3","黑櫃上層":"黑櫃-上層"};
+  if(kitchenNames[x.storage])x.storage=kitchenNames[x.storage];
+ }
+ if(x.room==="客廳"&&x.storage==="Tall Closet")x.storage="高櫃";
+ if(x.room==="客廳") {
+  const livingNames={"客廳右-檯面":"客廳檯面 右側","電視抽屜左1":"電視抽屜 左1","電視抽屜左2":"電視抽屜 左2","電視抽屜左3":"電視抽屜 左3","電視抽屜左4":"電視抽屜 左4","客廳右下櫃-上層":"客廳右下櫃-第一層","客廳右下櫃-中層":"客廳右下櫃-第二層","客廳右下櫃-下層":"客廳右下櫃-第三層","上櫃-右上層":"客廳右上櫃-上層","上櫃右上層":"客廳右上櫃-上層","上櫃右-上層":"客廳右上櫃-上層","上櫃右下層":"客廳右上櫃-下層","上櫃右-下層":"客廳右上櫃-下層","下櫃右上層":"客廳右下櫃-第一層","下櫃右-上層":"客廳右下櫃-第一層","下櫃右中層":"客廳右下櫃-第二層","下櫃右-中層":"客廳右下櫃-第二層","下櫃右底層":"客廳右下櫃-第三層","下櫃右-下層":"客廳右下櫃-第三層","高櫃":"客廳高櫃","電視上櫃一上層":"電視上櫃 左1-上層","電視上櫃一下層":"電視上櫃 左1-下層","電視上櫃二上層":"電視上櫃 左2-上層","電視上櫃二下層":"電視上櫃 左2-下層","電視上櫃三上層":"電視上櫃 左3-上層","電視上櫃三下層":"電視上櫃 左3-下層"};
+  if(livingNames[x.storage])x.storage=livingNames[x.storage];
+ }
+ if(x.room==="廚房"&&x.storage==="黑櫃下層")x.storage="黑櫃-下層";
+ if(x.room==="Liz Room"&&x.storage==="Closet 2")x.storage="衣櫃左";
+ if(x.room==="Storage Room"&&x.storage==="米色架")x.storage="米色鐵架";
+ if(x.room==="Storage Room"&&x.storage==="Shelves – steel and cream"){
+  if((x.shelf||"").startsWith("Steel shelf")){x.storage="不鏽鋼架";x.shelf="第二層";}
+  else if((x.shelf||"").startsWith("Cream shelf")){
+   x.storage="米色鐵架";
+   if(x.shelf.includes("1st level"))x.shelf=x.shelf.includes("in front")?"第一層（吧凳前方）":"第一層";
+   else if(x.shelf.includes("2nd level"))x.shelf="第二層";
+   else if(x.shelf.includes("3rd level"))x.shelf="第三層";
+  }else if((x.shelf||"").includes("Under cream shelf")){x.storage="米色鐵架";x.shelf="米色鐵架下方地板";}
+ }
+ });
+// Persist normalized room and storage names so saved inventory matches the directory.
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(items));}catch(e){}
+let editingId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
+const rooms=()=>{
+ const preferred=["廚房","客廳","Storage Room","主臥","Liz Room","文件"];
+ const all=[...new Set([...items.map(x=>x.room).filter(Boolean),...Object.keys(roomStructure)])];
+ return [...preferred.filter(r=>all.includes(r)),...all.filter(r=>!preferred.includes(r)).sort()];
+};
+const storageKeys=()=>[...new Set([...items.filter(x=>x.storage).map(x=>x.room+"|||"+x.storage),...Object.entries(roomStructure).flatMap(([room,spaces])=>spaces.map(s=>room+"|||"+s.name))])];
+function locationText(x){return [x.room,x.storage,x.shelf,x.container].filter(Boolean).join(" → ");}
+function render(){
+ $("itemTotal").textContent=items.length;
+ $("roomTotal").textContent=rooms().length;
+ $("storageTotal").textContent=storageKeys().length;
+ const old=$("roomFilter").value;
+ $("roomFilter").innerHTML='<option value="">All rooms</option>'+rooms().map(r=>`<option ${r===old?"selected":""} value="${esc(r)}">${esc(r)}</option>`).join("");
+ $("roomOptions").innerHTML=rooms().map(r=>`<option value="${esc(r)}">`).join("");
+ $("storageOptions").innerHTML=[...new Set(items.map(x=>x.storage).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join("");
+ renderRooms();renderAll();renderSearch();
+}
+function renderRooms(){
+ $("roomSections").innerHTML=rooms().map(room=>{
+  const list=items.filter(x=>x.room===room);
+  const groups={};
+  (roomStructure[room]||[]).forEach(s=>groups[s.name]=[]);
+  list.forEach(x=>{const k=x.storage||"Unspecified storage";(groups[k]??=[]).push(x)});
+  return `<div style="margin:15px 0 22px"><div class="section-head"><div><h3>${esc(room)}</h3><p class="room-note">${list.length} inventory entries · ${Object.keys(groups).length} storage spaces</p></div></div><div class="storage-grid">${Object.entries(groups).map(([storage,arr])=>{const config=(roomStructure[room]||[]).find(s=>s.name===storage);const details=[...new Set(arr.map(x=>x.shelf).filter(Boolean))];if(config?.detail)details.unshift(config.detail);return `<div class="storage-card"><h3>${esc(storage)}</h3><p>${details.map(esc).join(" · ")||"Storage space"}</p><div class="count">${arr.length} entries</div><div style="margin-top:8px">${arr.slice(0,4).map(x=>`<span class="tag">${esc(x.name)}</span>`).join("")}${arr.length>4?`<span class="tag">+${arr.length-4} more</span>`:""}${arr.length===0?'<span class="sub">No items recorded yet</span>':""}</div><button class="secondary small" style="margin-top:10px" onclick="filterTo('${esc(room).replace(/'/g,"&#39;")}','${esc(storage).replace(/'/g,"&#39;")}')">View these items</button></div>`}).join("")}</div></div>`;
+ }).join("");
+}
+let inventorySort={key:null,direction:1};
+const pairKey=(a,b)=>encodeURIComponent(JSON.stringify([a||"",b||""]));
+function fillPriorityOptions(){
+ const roomSelect=$("roomPriority"), shelfSelect=$("shelfPriority");
+ const oldRoom=roomSelect.value, oldShelf=shelfSelect.value;
+ const roomValues=[...new Set(items.map(x=>x.room).filter(Boolean))]
+  .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"}));
+ const shelfPairs=[...new Map(items.map(x=>[pairKey(x.storage,x.shelf),[x.storage||"(No cabinet)",x.shelf||"(No shelf)"]])).entries()]
+  .sort((a,b)=>a[1].join(" → ").localeCompare(b[1].join(" → "),undefined,{numeric:true,sensitivity:"base"}));
+ roomSelect.innerHTML='<option value="">No priority — default order</option>'+roomValues.map(room=>`<option value="${esc(room)}">${esc(room)}</option>`).join("");
+ shelfSelect.innerHTML='<option value="">No priority — default order</option>'+shelfPairs.map(([key,parts])=>`<option value="${key}">${esc(parts.join(" → "))}</option>`).join("");
+ if([...roomSelect.options].some(o=>o.value===oldRoom))roomSelect.value=oldRoom;
+ if([...shelfSelect.options].some(o=>o.value===oldShelf))shelfSelect.value=oldShelf;
+}
+const sortFields={
+ name:x=>x.name||"",
+ room:x=>x.room||"",
+ cabinetShelf:x=>[x.storage||"",x.shelf||""].join(" "),
+ container:x=>x.container||""
+};
+function sortInventory(key){
+ if(inventorySort.key===key)inventorySort.direction*=-1;
+ else inventorySort={key,direction:1};
+ renderAll();
+}
+function sortHeader(key,label){
+ const active=inventorySort.key===key;
+ const arrow=active?(inventorySort.direction===1?"▲":"▼"):"↕";
+ return `<th class="sortable" aria-sort="${active?(inventorySort.direction===1?"ascending":"descending"):"none"}"><button type="button" onclick="sortInventory('${key}')" title="Sort by ${label}">${label}<span class="sort-indicator" aria-hidden="true">${arrow}</span></button></th>`;
+}
+function row(x){return `<tr><td><strong>${esc(x.name)}</strong>${x.notes?`<span class="sub">${esc(x.notes)}</span>`:""}</td><td><span class="location">${esc(x.room)||"—"}</span></td><td>${[x.storage,x.shelf].filter(Boolean).map(esc).join(" → ")||"—"}</td><td>${esc(x.container)||"—"}</td><td><button class="secondary small" onclick="editItem('${x.id}')">Edit</button></td></tr>`;}
+function renderAll(){
+ fillPriorityOptions();
+ const preferredRoom=$("roomPriority").value, preferredShelf=$("shelfPriority").value;
+ const roomOrder=["廚房","客廳","Storage Room","Liz Room","主臥","文件"];
+ const displayed=items.map((item,index)=>({item,index})).sort((a,b)=>{
+  const roomPosition=x=>{const i=roomOrder.indexOf(x.room);return i===-1?roomOrder.length:i;};
+  let diff=roomPosition(a.item)-roomPosition(b.item); if(diff)return diff;
+  const roomRank=x=>preferredRoom&&x.room===preferredRoom?0:1;
+  const shelfRank=x=>preferredShelf&&pairKey(x.storage,x.shelf)===preferredShelf?0:1;
+  diff=roomRank(a.item)-roomRank(b.item); if(diff)return diff;
+  diff=shelfRank(a.item)-shelfRank(b.item); if(diff)return diff;
+  if(inventorySort.key){diff=sortFields[inventorySort.key](a.item).localeCompare(sortFields[inventorySort.key](b.item),undefined,{numeric:true,sensitivity:"base"})*inventorySort.direction;if(diff)return diff;}
+  return a.index-b.index;
+ }).map(x=>x.item);
+ $("allInventory").innerHTML=items.length?`<table><thead><tr>${sortHeader("name","Item / notes")}${sortHeader("room","Room")}${sortHeader("cabinetShelf","Cabinet / Shelf")}${sortHeader("container","Container / bag / box / folder")}<th>Manage</th></tr></thead><tbody>${displayed.map(row).join("")}</tbody></table>`:'<div class="empty">No items yet.</div>';
+}
+window.sortInventory=sortInventory;
+$("roomPriority").addEventListener("change",renderAll);
+$("shelfPriority").addEventListener("change",renderAll);
+function renderSearch(){
+ const q=$("searchInput").value.trim().toLocaleLowerCase();
+ const room=$("roomFilter").value;
+ const found=items.filter(x=>(!room||x.room===room)&&(!q||[x.name,x.room,x.storage,x.container,x.shelf,x.notes,x.url].join(" ").toLocaleLowerCase().includes(q)));
+ $("resultCount").textContent=q||room?`${found.length} matching item${found.length===1?"":"s"}`:"搜尋庫存以查找物品。";
+ $("searchResults").innerHTML=(q||room)?(found.length?`<div class="table-wrap"><table><thead><tr><th>Item / notes</th><th>Room</th><th>Cabinet / Shelf</th><th>Container / bag / box / folder</th><th>Manage</th></tr></thead><tbody>${found.map(row).join("")}</tbody></table></div>`:'<div class="empty">No matching items. Try a shorter keyword or clear the room filter.</div>'):"";
+}
+function filterTo(room,storage){$("searchInput").value="";$("roomFilter").value=room;renderSearch();$("search").scrollIntoView({behavior:"smooth"});$("resultCount").textContent=`顯示 ${room} 的 ${storage}。清除搜尋／篩選即可查看全部。`;const found=items.filter(x=>x.room===room&&x.storage===storage);$("searchResults").innerHTML=found.length?`<div class="table-wrap"><table><thead><tr><th>Item / notes</th><th>Room</th><th>Cabinet / Shelf</th><th>Container / bag / box / folder</th><th>Manage</th></tr></thead><tbody>${found.map(row).join("")}</tbody></table></div>`:"";}
+function openModal(item){
+ editingId=item?.id||null;$("modalTitle").textContent=editingId?"Edit inventory item":"Add inventory item";
+ $("deleteItem").style.display=editingId?"inline-block":"none";
+ $("fName").value=item?.name||"";$("fRoom").value=item?.room||"";$("fStorage").value=item?.storage||"";$("fContainer").value=item?.container||"";$("fShelf").value=item?.shelf||"";$("fUrl").value=item?.url||"";$("fNotes").value=item?.notes||"";
+ $("modalBackdrop").style.display="flex";$("fName").focus();
+}
+function closeModal(){$("modalBackdrop").style.display="none";editingId=null;}
+window.editItem=id=>{const item=items.find(x=>x.id===id);if(item)openModal(item)};
+window.filterTo=filterTo;
+$("itemForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const item={id:editingId||"i"+Date.now(),name:$("fName").value.trim(),room:$("fRoom").value.trim(),storage:$("fStorage").value.trim(),container:$("fContainer").value.trim(),shelf:$("fShelf").value.trim(),url:$("fUrl").value.trim(),notes:$("fNotes").value.trim()};
+ if(editingId)items=items.map(x=>x.id===editingId?item:x);else items.push(item);
+ save();closeModal();render();
+});
+$("deleteItem").onclick=()=>{if(editingId&&confirm("Delete this inventory entry?")){items=items.filter(x=>x.id!==editingId);save();closeModal();render();}};
+$("cancelModal").onclick=closeModal;
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
+$("addItemTop").onclick=$("addItemBottom").onclick=()=>openModal();
+$("searchInput").addEventListener("input",renderSearch);
+$("roomFilter").addEventListener("change",renderSearch);
+$("clearSearch").onclick=()=>{$("searchInput").value="";$("roomFilter").value="";renderSearch();$("searchInput").focus()};
+$("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:"Home Inventory & Storage Locator",version:1,exportedAt:new Date().toISOString(),items},null,2)],{type:"application/json"});
+ download(blob,"home-inventory-backup.json");
+};
+$("csvBtn").onclick=()=>{
+ const cols=["name","room","storage","shelf","container","url","notes"];
+ const csv=[cols.join(","),...items.map(x=>cols.map(k=>'"'+String(x[k]||"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
+ download(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"home-inventory.csv");
+};
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+$("importFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());if(!Array.isArray(data.items))throw new Error("This file does not contain an inventory list.");if(confirm(`Import ${data.items.length} entries? This replaces the current list.`)){items=data.items;save();render();alert("Inventory imported.");}}catch(err){alert("Could not import: "+err.message)}e.target.value="";
+};
+$("resetBtn").onclick=()=>{if(confirm("Restore the imported backup inventory (76 entries)? Your current browser edits will be replaced. Export a backup first if needed.")){items=initialItems.map(x=>({...x}));save();render();}};
+render();
+</script>
+
+<footer style="margin:32px 0 16px;padding:14px 16px;border-top:1px solid #ddd;color:#666;text-align:center;font-size:12px;line-height:1.7;">
+  <div>Created By: Liz Chen and formated by ChatGPT with Liz' description</div>
+  <div>First Created: Nov 21, 2026</div>
+</footer>
+</body>
+</html>

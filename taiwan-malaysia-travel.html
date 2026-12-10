@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taiwan &amp; Malaysia Travel Guide</title>
+  <style>
+    /* Reset and set up main page vertical scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: #f4f4f4;
+      color: #222222;
+      scroll-behavior: smooth;
+    }
+
+    /* Much bigger title centered at the top */
+    .page-title {
+      margin: 0 0 12px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section */
+    .topic-section {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      border-bottom: 2px solid #e6e6e6;
+      scroll-margin-top: 110px;
+    }
+
+    .topic-section:nth-of-type(even) {
+      background-color: #fafafa;
+    }
+
+    /* Left and Right columns inside each topic row */
+    .left-page, .right-page {
+      flex: 1 1 420px;
+      padding: 28px 32px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+      border-right: 1px solid #eeeeee;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1b365d;
+      border-bottom: 2px solid #d4edda;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.65;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: #0b5ed7;
+    }
+
+    .note-box {
+      background-color: #f8f9fa;
+      border-left: 4px solid #28a745;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.55;
+    }
+
+    .map-container {
+      margin-top: 14px;
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .map-container iframe {
+      display: block;
+      width: 100%;
+      height: 260px;
+      border: 0;
+    }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 14px;
+      text-align: left;
+      background-color: #ffffff;
+    }
+
+    .styled-table th {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 12px 15px;
+      font-weight: 600;
+      border-bottom: 2px solid #c3e6cb;
+    }
+
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+      vertical-align: top;
+    }
+
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .term {
+      font-weight: bold;
+      color: #2c3e50;
+      white-space: nowrap;
+    }
+
+    /* Footer return link */
+    .page-footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 14px;
+      background-color: #ffffff;
+      border-top: 1px solid #eaeaea;
+    }
+
+    @media (max-width: 860px) {
+      .left-page {
+        border-right: none;
+        border-bottom: 1px solid #eeeeee;
+      }
+      .nav-links {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Big Title on Top and Links Below -->
+  <nav class="top-nav">
+    <h1 class="page-title">Taiwan &amp; Malaysia Travel Guide</h1>
+    <div class="nav-links">
+      <a href="#taiwan" class="nav-link">Taiwan</a>
+      <a href="#malaysia-arrival" class="nav-link">Malaysia Arrival</a>
+      <a href="#malaysia-dining" class="nav-link">Malaysia Dining</a>
+      <a href="#malaysia-tax" class="nav-link">Malaysia Tax</a>
+      <a href="#malaysia-transit" class="nav-link">Malaysia Transit</a>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: TAIWAN -->
+  <div id="taiwan" class="topic-section">
+    <div class="left-page">
+      <h2>Taiwan — Airport &amp; Metro</h2>
+      <p>Quick arrival and airport rail reference for travel in Taiwan.</p>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Details</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">桃園機場</td>
+            <td>Taoyuan International Airport main hub</td>
+            <td><a href="#taiwan">Main Page</a></td>
+          </tr>
+          <tr>
+            <td class="term">桃園捷運 Metro</td>
+            <td><strong>直達車 (Express):</strong> 36 mins<br><strong>普通車 (Commuter):</strong> 48 mins</td>
+            <td><a href="#taiwan">Metro Info</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="right-page">
+      <h2>Taiwan — Quick Notes</h2>
+      <div class="note-box">
+        <strong>Airport Rail Tip:</strong> Express trains (直達車) take about 36 minutes, while commuter trains (普通車) take about 48 minutes, both at NT 160.
+      </div>
+      <ul>
+        <li><strong>桃園機場 Main Page:</strong> Add your official Taoyuan Airport bookmark URL here.</li>
+        <li><strong>桃園捷運 Metro:</strong> Add your official Taoyuan Metro route or timetable URL here.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 2: MALAYSIA ARRIVAL -->
+  <div id="malaysia-arrival" class="topic-section">
+    <div class="left-page">
+      <h2>Malaysia — Arrival</h2>
+      <p>Entry requirements and arrival registration for Malaysia.</p>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Details</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">MDAC</td>
+            <td>Malaysia Digital Arrival Card (MDAC)</td>
+            <td><a href="#malaysia-arrival">Official Link</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="malaysia-tax" class="right-page">
+      <h2>Malaysia — Tax</h2>
+      <p>Inland Revenue Board of Malaysia (LHDN) digital tax services.</p>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Details</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">MyTax / HASiL</td>
+            <td>LHDN Malaysia Tax Portal</td>
+            <td><a href="https://mytax.hasil.gov.my/" target="_blank" rel="noopener noreferrer">mytax.hasil.gov.my</a></td>
+          </tr>
+          <tr>
+            <td class="term">Foreign Taxpayer Branch <br>(CPCA)</td>
+            <td>Lembaga Hasil Dalam Negeri Jalan Duta <a href=https://www.hasil.gov.my/en/hubungi-kami/lokasi/cawangan-khas/?isStampsSite=false&lang=en&refererUrl=https%3A%2F%2Fwww.hasil.gov.my%2Fen%2Fhubungi-kami%2Flokasi%2Fcawangan-khas%2F>Special Branch</a><br>
+              Government Building Complex<br>
+              Block 10 Level 9<br>Jalan Tuanku Abdul Halim, Kuala Lumpur</td>
+            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Government+Building+Complex+Jalan+Tuanku+Abdul+Halim+Kuala+Lumpur" target="_blank" rel="noopener noreferrer">Google Maps</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 3: MALAYSIA DINING -->
+  <div id="malaysia-dining" class="topic-section">
+    <div class="left-page">
+      <h2>Malaysia — Dining</h2>
+      <p>Pavilion Damasara Heights <a href="https://pavilion-dh.com/dine/">Directory</a></p>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Category</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">Lado</td>
+            <td>馬來傳統料理（Masakan Melayu）</td>
+            <td><a href="https://ladogroup.my/menubrand1.html">Menu</a></td>
+          </tr>
+          <tr>
+            <td class="term">Al Halabi Gourmet</td>
+            <td>Syrian and Lebanese Levantine dishes （敘利亞及黎巴嫩黎凡特風味料理）</td>
+            <td><a href="https://ladogroup.my/menubrand1.html">Menu</a></td>
+          </tr>
+          <tr>
+            <td class="term">PAUL Restaurant and Bakery</td>
+            <td>Lille in North of France （法式料理）</td>
+            <td><a href="https://paul-malaysia.com/store/paul-pavilion-damansara/">Menu</a></td>
+          </tr>
+          <tr>
+            <td class="term">Nale</td>
+            <td>馬來飯</td>
+            <td><a href="https://thenale.com/collections/all">Menu</a></td>
+          </tr>
+          <tr>
+            <td class="term">La Boca Latino Bar & Grill</td>
+            <td>Central and South America （拉丁美洲)</td>
+            <td><a href="https://www.labocamalaysia.com">Menu</a></td>
+          </tr>
+          <tr>
+            <td class="term">D Empire</td>
+            <td>dry-aged steaks, Wagyu beef, and French-Italian European dishes （乾式熟成牛排、和牛、法式意式歐陸料理）</td>
+            <td><a href="https://dempirecuisine.com">Menu</a></td>
+          </tr>
+          <tr>
+            <td class="term">Suki-ya</td>
+            <td>Japanese hotpot (shabu-shabu and sukiyaki)<br>all-you-can-eat buffet format. You pick your soup base.</td>
+            <td><a href="https://www.suki-ya.com/about.php">Menu</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Dining directories and restaurant references in Kuala Lumpur.</p>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Category</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">WTF - Bangsar</td>
+            <td>印度 <a href="https://www.wtfrestaurants.com.my/wtf-bangsar">素食</a></td>
+            <td><a href="https://storage.unitedwebnetwork.com/files/1422/efa2783cd33ca793900e7660c922f4c3.pdf">Menu</a> (Cholas by WT <a href="https://www.wtfrestaurants.com.my/cholas-by-wtf">Fine Dining</a>)</td>
+          </tr>
+          <tr>
+            <td class="term">Cholas by WTF</td>
+            <td>印度 <a href="https://www.wtfrestaurants.com.my/cholas-by-wtf">Fine Dining</a></td>
+            <td><a href="https://storage.unitedwebnetwork.com/files/1422/73b0286e22911e5cd7bf0c556e0721bb.pdf">Menu</a></td>
+          </tr>
+          <tr>
+            <td class="term">Passage Thru' India</td>
+            <td>印度 <a href=https://guide.michelin.com/gb/en/kuala-lumpur-region/kuala-lumpur/restaurant/passage-thru-india">Michelin Guide</a></td>
+            <td>地址:4, Jalan Delima, Off Jalan Bukit Bintang, Kuala Lumpur<br>
+電話：+60 17-998 9427</td>
+          </tr>
+          <tr>
+            <td class="term">Roomah</td>
+            <td>馬來料理</td>
+            <td><a href="https://reservation.umai.io/en/widget/the-roomah-publika">Menu</a> The Roomah Restaurant 位於 Solaris Dutamas 的 Publika 購物中心</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="right-page">
+      <h2>Malaysia — Dining</h2>
+      
+<section class="food-detail" id="ayam-bakar">
+  <style>
+    .food-detail {
+      font-family: inherit;
+      line-height: 1.8;
+      color: inherit;
+      max-width: 900px;
+      margin: 24px auto;
+    }
+    .food-detail h2 {
+      margin-bottom: 6px;
+    }
+    .food-detail .subtitle {
+      color: #888;
+      margin-top: 0;
+    }
+    .food-detail .food-intro {
+      background: #f7f3eb;
+      color: #493d30;
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin: 16px 0;
+    }
+    .food-detail .food-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+    .food-detail .food-table th,
+    .food-detail .food-table td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    .food-detail .food-table th {
+      background: #f3f0e9;
+    }
+    .food-detail .food-note {
+      border-left: 4px solid #b58b52;
+      padding: 10px 15px;
+      margin-top: 18px;
+      background: #faf8f4;
+    }
+    @media (max-width: 600px) {
+      .food-detail .food-table {
+        font-size: 14px;
+      }
+      .food-detail .food-table th,
+      .food-detail .food-table td {
+        padding: 7px;
+      }
+    }
+  </style>
+  <h2>印度 料理</h2>
+  菜名 和 解釋 <a href="cuisines.html">Sample Menu</a>
+  
+  <h2>馬來 料理</h2>
+  菜名 和 解釋 <a href="cuisines.html#malay-appetizers">Sample Menu</a>
+    </div>
+  </div>
+
+  <!-- SECTION 4: MALAYSIA TRANSPORTATION -->
+  <div id="malaysia-transit" class="topic-section">
+    <div class="left-page">
+      <h2>Malaysia — Transportation</h2>
+      <ul>
+        <li><strong>MyRapid:</strong> MRT, LRT, Bus and Train</li>
+        <li><strong>Free Bus:</strong> GOKL</li>
+        <li><strong>LRT MRT Map:</strong> <a href="#malaysia-transit">Map</a></li>
+      </ul>
+
+      <h3>MRT Feeder Bus T817 (Pavilion Damansara Heights &harr; Mid Valley)</h3>
+      <p>Rapid KL MRT feeder bus connecting the Pusat Bandar Damansara / Pavilion Damansara Heights area with Mid Valley.</p>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Detail</th>
+            <th>Information</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">Route</td>
+            <td><strong>MRT Pusat Bandar Damansara (Pintu A)</strong> (near Pavilion Damansara Heights / DC Mall) &harr; Bangsar / Bukit Bandaraya / Telawi &harr; <strong>Mid Valley</strong> (Mid Valley South Court / Megamall)</td>
+          </tr>
+          <tr>
+            <td class="term">Frequency &amp; Hours</td>
+            <td>
+              Every <strong>15–30 minutes</strong> (30-minute baseline on MyRapid, ~15 minutes at Mid Valley)<br>
+              <strong>Operating Window:</strong> 6:00 AM – 11:30 PM daily<br>
+              <strong>Ride Time:</strong> ~10–20 minutes depending on traffic
+            </td>
+          </tr>
+          <tr>
+            <td class="term">Fare &amp; Payment</td>
+            <td>Starts around <strong>RM1.00</strong> (cashless via Touch 'n Go card)</td>
+          </tr>
+          <tr>
+            <td class="term">Route &amp; Tracking</td>
+            <td>
+              <a href="https://mrt.com.my/feeder_bus/t817.htm" target="_blank" rel="noopener noreferrer">Route T817 Info</a> &bull;
+              <a href="https://myrapidbus.prasarana.com.my/kiosk?route=702&bus=" target="_blank" rel="noopener noreferrer">MyRapid Live Bus Kiosk</a> &bull;
+              <a href="https://www.midvalley.com.my/locate/by-bus/" target="_blank" rel="noopener noreferrer">Mid Valley Bus Guide</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Rapid KL On-Demand (Van Shuttle)</h3>
+      <p>App-booked shared van service connecting neighborhoods and first-/last-mile stops to nearby LRT, MRT, and KTM transit hubs.</p>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Detail</th>
+            <th>Information</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">Official Page</td>
+            <td><a href="https://myrapid.com.my/bus-train/rapid-kl/on-demand/" target="_blank" rel="noopener noreferrer">Rapid KL On-Demand (MyRapid)</a></td>
+          </tr>
+          <tr>
+            <td class="term">Booking App</td>
+            <td><strong>Rapid On-Demand</strong> app (iOS / Android; consolidates prior Mobi, Trek Rides &amp; Kummute zones)</td>
+          </tr>
+          <tr>
+            <td class="term">Operating Hours</td>
+            <td>Daily, 6:00 AM – 11:30 PM (varies by service zone)</td>
+          </tr>
+          <tr>
+            <td class="term">Fare &amp; Payment</td>
+            <td>Fixed <strong>RM2.00</strong> per ride (cashless via Touch 'n Go card, bank card, or supported transit pass)</td>
+          </tr>
+          <tr>
+            <td class="term">How It Works</td>
+            <td>Select pick-up &amp; drop-off points within the same coverage zone in the app, reserve a guaranteed seat, and tap in/out on board.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">
+        <strong>Rapid KL On-Demand Tip:</strong> Useful for short first-/last-mile connections within designated zones (such as CBD Kuala Lumpur, Semantan, Bukit Jalil, Subang/PJ, and Putrajaya) directly to LRT/MRT stations without paying full e-hailing rates.
+      </div>
+    </div>
+
+    <div class="right-page">
+      <h2>Kuala Lumpur MRT Lines</h2>
+
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 28%;">
+          <col style="width: 72%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th colspan="2">MRT Lines &amp; Key Stations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">MRT <font color=green>Kajang Line</font> </td>
+            <td>Kwasa Damansara (西北 往南) &hellip;&hellip; Pusat Bandar Damansara (西) &hellip; Pasar Seni &hellip; Bukit Bintang（東）&hellip; Dun Razak Exchange (南) &hellip; Kajang (南)</td>
+          </tr>
+          <tr>
+            <td class="term">MRT <font color=gold>Putrajaya Line</font> </td>
+            <td>Kwasa Damansara (西北 往北) &hellip;&hellip; Dun Razak Exchange (南) &hellip; Chan Sow Lim &hellip;&hellip; Sungai Besi (南) &hellip; Putrajaya Sentral (南)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>MRT Feeder Bus Routes for Pusat Bandar Damansara / Pavilion Damansara Heights</h3>
+      <p>Served via <strong>Pusat Bandar Damansara MRT Station (KG13 — Kajang Line)</strong>, connected to Pavilion Damansara Heights via a covered pedestrian walkway (Pintu B).</p>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Destination &amp; Key Corridor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">Route T817 Tip</td>
+            <td><strong>Pavilion Damansara Heights &harr; Mid Valley:</strong> Walk from Pavilion Damansara Heights to the <strong>MRT Pusat Bandar Damansara (Pintu A)</strong> feeder bus pickup point (or nearby stops around DC Mall). Allow extra buffer time during peak traffic hours as T817 loops through Bukit Bandaraya and Bangsar.</td>
+          </tr>
+          <tr>
+            <td class="term">Route T818</td>
+            <td><strong>Desa Sri Hartamas</strong> &mdash; via Jalan Johar, Jalan Setia Budi, Jalan Medan Setia, Persiaran Bukit Kiara &amp; Jalan 19/70A (with interchange access toward Segambut)</td>
+          </tr>
+          <tr>
+            <td class="term">Route T819</td>
+            <td><strong>KL Sentral</strong> &mdash; via Jalan Johar, Jalan Semantan, Pintasan Segambut, Jalan Tuanku Abdul Halim &amp; Jalan Stesen Sentral 5 (also serving Segambut rail access)</td>
+          </tr>
+          <tr>
+            <td class="term">Route T820</td>
+            <td><strong>City Center / Bank Negara Malaysia / Bandaraya</strong> &mdash; via Jalan Semantan, Jalan Parlimen, Jalan Tun Perak &amp; Jalan Raja Laut</td>
+          </tr>
+          <tr>
+            <td class="term">Route T852</td>
+            <td><strong>Mont Kiara &amp; Sri Hartamas</strong> &mdash; via Persiaran Bukit Kiara, Jalan Sri Hartamas 1, Jalan Dutamas 1 &amp; Persiaran Dutamas</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">
+        <strong>Pusat Bandar Damansara Feeder Boarding Tip:</strong> Feeder bus stops are designated around <strong>Pintu A</strong> (west side of Sprint Highway) and <strong>Pintu B</strong> (east side of Sprint Highway, linked to Pavilion Damansara Heights / DC Mall). Always confirm active route status and live arrival times on the <strong>MyRapid / PULSE</strong> app or <a href="https://myrapidbus.prasarana.com.my/kiosk?route=702&bus=" target="_blank" rel="noopener noreferrer">MyRapid Live Bus Kiosk</a> before heading out.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <a href="lchen.html"><img src="ImageF/panic2.gif" alt="Home" style="vertical-align: middle; margin-right: 5px;"><i>Home</i></a>
+    <address style="margin-top: 10px; font-style: normal; color: #666;">
+      Created By: Liz Chen (generated by Gemini) <br>
+      First Created: Nov 29, 2026
+    </address>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,797 @@
+{
+  "app": "Home Inventory & Storage Locator",
+  "version": 1,
+  "exportedAt": "2026-11-20T08:54:31.490Z",
+  "items": [
+    {
+      "id": "i2",
+      "name": "燙衣服用被單(s)",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "扁塑膠盒",
+      "shelf": "第一層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i3",
+      "name": "熨斗",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "原裝盒子",
+      "shelf": "第一層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i4",
+      "name": "Tiffany, Hokkaido document, Myanmar Document， 酒杯(5)",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "紅紙盒, 酒杯箱子",
+      "shelf": "頂層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i5",
+      "name": "工具箱，油漆/建材",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "塑膠盒內(無蓋)",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i6",
+      "name": "原始馬桶坐墊 2個",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "馬桶蓋紙盒 and 工具盒",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i7",
+      "name": "油漆，建材  -大桶 (2）",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "Under shelf / floor",
+      "shelf": "米色架下方地板",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i8",
+      "name": "飛機旅行拖鞋",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "白色紙袋",
+      "shelf": "第一層（吧台椅 前方）",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i9",
+      "name": "旅行箱綁帶 (2條)，Thule 手提行李背帶 (1條)，行李箱",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "微熱山丘直立袋",
+      "shelf": "頂層",
+      "url": "",
+      "notes": "旅行箱綁帶 (2條)，Thule 手提行李背帶 (1條) 在 微熱山丘直立袋"
+    },
+    {
+      "id": "i10",
+      "name": "旅行用品，鎖，tag",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "方塊塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i11",
+      "name": "旅行用品，lotion, oil …",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "無蓋藍色籃子",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i12",
+      "name": "飛機旅行包",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "透明塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i16",
+      "name": "軟塑膠袋，保溫袋",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "大綠色軟袋",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i17",
+      "name": "大型紙袋",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "深色紙袋",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i18",
+      "name": "小型紙袋，包裹填充物",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "塑膠盒",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i20",
+      "name": "衣物保護袋",
+      "room": "Liz Room",
+      "storage": "衣櫃左",
+      "container": "White/red bag (hanging)",
+      "shelf": "Hanging",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i21",
+      "name": "毛巾",
+      "room": "Liz Room",
+      "storage": "衣櫃左",
+      "container": "塑膠盒",
+      "shelf": "上層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i22",
+      "name": "床單",
+      "room": "Liz Room",
+      "storage": "衣櫃左",
+      "container": "塑膠盒",
+      "shelf": "上層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i23",
+      "name": "藥品",
+      "room": "客廳",
+      "storage": "客廳高櫃",
+      "container": "小藍耳塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i24",
+      "name": "藥品",
+      "room": "客廳",
+      "storage": "客廳高櫃",
+      "container": "綠耳塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i25",
+      "name": "口罩，面紙，濕紙巾，油類，外擦，白花油",
+      "room": "客廳",
+      "storage": "客廳高櫃",
+      "container": "藍耳塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i26",
+      "name": "口腔護理，牙刷，牙套，牙線，Polident，藥浴包",
+      "room": "客廳",
+      "storage": "客廳高櫃",
+      "container": "藍耳塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i27",
+      "name": "眼鏡 (4)，眼睛布，吊牌",
+      "room": "客廳",
+      "storage": "客廳高櫃",
+      "container": "有耳塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i28",
+      "name": "3C，硬碟，白色 Apple Mouse，LCD cleaning",
+      "room": "客廳",
+      "storage": "客廳高櫃",
+      "container": "無耳塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i29",
+      "name": "消毒噴霧",
+      "room": "客廳",
+      "storage": "客廳高櫃",
+      "container": "舊透明塑膠盒",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i15",
+      "name": "景泰藍鐘 (2個)",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "透明塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i30",
+      "name": "咖啡 (開封)",
+      "room": "廚房",
+      "storage": "爐台上櫃-右",
+      "container": "",
+      "shelf": "第三層",
+      "url": "",
+      "notes": "current in use"
+    },
+    {
+      "id": "i31",
+      "name": "調味料",
+      "room": "廚房",
+      "storage": "爐台上櫃-左",
+      "container": "",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i32",
+      "name": "調羹、叉子",
+      "room": "廚房",
+      "storage": "Counter抽屜 1",
+      "container": "",
+      "shelf": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i33",
+      "name": "洗滌用品 - 菜瓜布, 魔術海綿 ， bottole brush,",
+      "room": "廚房",
+      "storage": "水槽下櫃",
+      "container": "散裝左邊",
+      "shelf": "下櫃",
+      "url": "",
+      "notes": "左邊"
+    },
+    {
+      "id": "i35",
+      "name": "玻璃杯",
+      "room": "廚房",
+      "storage": "黑櫃-下層",
+      "container": "",
+      "shelf": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i13",
+      "name": "飛機旅行包",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "灰色塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i14",
+      "name": "飛機牙刷，浴帽，襪子，眼罩，肥皂",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "灰色塑膠盒",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i36",
+      "name": "Smart Lock BLE setup",
+      "room": "文件",
+      "storage": "Google Drive",
+      "container": "Pavilion > Smart Home > Doorlock",
+      "shelf": "SmartHome.pages",
+      "url": "",
+      "notes": "Google Drive account: popifijord"
+    },
+    {
+      "id": "i1795068042544",
+      "name": "LaGourmet Pressure Cooker User Manual",
+      "room": "文件",
+      "storage": "Google Drive",
+      "container": "Pavilion > HomeProduct > PressureCooker",
+      "shelf": "Pressure-Cooker-4L-PC40.pdf",
+      "url": "https://www.lagourmet.com.my/wp-content/uploads/2025/12/Pressure-Cooker-4L-PC40.pdf",
+      "notes": "Google Drive account: popifijord"
+    },
+    {
+      "id": "i1795069665016",
+      "name": "White cake stand, 白色蛋糕台",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "",
+      "shelf": "第一層（吧台椅 前方）",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795073760516",
+      "name": "塑膠容器  plastic container  -  塑膠盒 塑膠罐 塑膠瓶 塑膠水壺 塑膠容器",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "Bally Bag, UnderAmur Bag, 黑紙盒 ... 等等",
+      "shelf": "第二層",
+      "url": "",
+      "notes": "各種 塑膠製品 塑膠容器 塑膠瓶 塑膠罐"
+    },
+    {
+      "id": "i1795074192864",
+      "name": "飲品 - 龜鹿 (2) ，養生飲(2)， 水 water (2), 葡萄酒 wine (2)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第三層",
+      "container": "玻璃瓶",
+      "shelf": "下層",
+      "url": "",
+      "notes": "靠最右邊"
+    },
+    {
+      "id": "i1795075975867",
+      "name": "雙面膠帶 Double-sided tape",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "粉紅色  Pavilion 長扁型 餅乾盒",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795076492211",
+      "name": "飲品 飲料 - 茶葉 loose tea tea leaves,  咖啡 coffee (未開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第三層",
+      "container": "透明塑膠盒",
+      "shelf": "下層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795076686847",
+      "name": "飲品 飲料 - 茶 tea, 咖啡 coffee (開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "塑膠盒 2 個",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795077176772",
+      "name": "零食 (開封) , 茶(開封), 花椰菜 種子 (seed)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "中型 塑膠盒",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795077596819",
+      "name": "飲品 飲料 - 咖啡 coffee (開封)",
+      "room": "廚房",
+      "storage": "爐台上櫃-右",
+      "container": "",
+      "shelf": "下層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795077797786",
+      "name": "濾紙 - 飲品 飲料 : 茶 tea, 咖啡 coffee 的 濾紙",
+      "room": "客廳",
+      "storage": "客廳右下櫃",
+      "container": "塑膠盒(2)",
+      "shelf": "",
+      "url": "",
+      "notes": "茶濾紙 和 茶包/茶葉 放一起，咖啡濾紙 和 咖啡 放一起"
+    },
+    {
+      "id": "i1795079235245",
+      "name": "乾貨 - 黃豆  soybean, 黑豆, 扁豆 Lentil",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "各自裝罐",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795080455899",
+      "name": "廚房工具 kitchen tools: 大剪刀 scissors (2), 開罐器 opener, 開酒器 red wine",
+      "room": "廚房",
+      "storage": "Counter抽屜 1",
+      "container": "洞洞 工具桶",
+      "shelf": "上層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795080568481",
+      "name": "剪刀 scissors",
+      "room": "客廳",
+      "storage": "客廳檯面 右側",
+      "container": "玻璃缸",
+      "shelf": "檯面",
+      "url": "",
+      "notes": "黃色 剪刀柄"
+    },
+    {
+      "id": "i1795080876296",
+      "name": "白米 Rice (開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "藍色蓋 圓身桶",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795081029011",
+      "name": "乾貨 - 燕麥 oats  (未開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "白色紙袋",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795081659405",
+      "name": "飲品 飲料 調味 - 龍眼蜜 蜂蜜 honey, 紅酒醋 red wine vinegar (開封)",
+      "room": "廚房",
+      "storage": "爐台上櫃-左",
+      "container": "原裝 玻璃瓶",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795081854237",
+      "name": "調味品 調味料 乾貨 - 太白粉 (開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "橘色蓋 塑膠圓桶",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795082411933",
+      "name": "調味料 調味品 乾貨 - 鹽 salt (開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "透明圓罐",
+      "shelf": "中層",
+      "url": "",
+      "notes": "旋轉 鹽罐 放 廚房"
+    },
+    {
+      "id": "i1795082484416",
+      "name": "調味料 調味品 乾貨 - 鹽 salt (開封) （2）",
+      "room": "廚房",
+      "storage": "爐台上櫃-左",
+      "container": "旋轉鹽罐 & 透明小圓罐",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795082592732",
+      "name": "調味料 調味品 乾貨 - 糖 sugar (未開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "白色紙袋",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795082703265",
+      "name": "調味料 調味品 乾貨 - 糖 sugar (開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "綠蓋 塑膠圓桶",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795082821030",
+      "name": "調味料 調味品 乾貨 - 糖 sugar (開封)",
+      "room": "廚房",
+      "storage": "爐台上櫃-左",
+      "container": "圓塑膠罐",
+      "shelf": "第三層",
+      "url": "",
+      "notes": "其他 糖 在 客廳下櫃"
+    },
+    {
+      "id": "i1795083195360",
+      "name": "調味料 調味品 乾貨 - 日本 :  海苔 seaweed, 湯包, 柴魚，鹽昆布",
+      "room": "廚房",
+      "storage": "爐台上櫃-右",
+      "container": "塑膠盒",
+      "shelf": "第三層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795083524925",
+      "name": "洗滌 laundry - 漂白 bleach",
+      "room": "廚房",
+      "storage": "洗衣機",
+      "container": "原裝黃色塑膠罐",
+      "shelf": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795083603207",
+      "name": "殺蟲 Insect Control",
+      "room": "廚房",
+      "storage": "水槽下櫃",
+      "container": "原裝 噴頭罐",
+      "shelf": "下櫃",
+      "url": "",
+      "notes": "右邊"
+    },
+    {
+      "id": "i1795083956054",
+      "name": "飲品飲料 器材 -  茶 tea, 咖啡 coffee （2）",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "深紫 Bally 紙袋",
+      "shelf": "頂層",
+      "url": "",
+      "notes": "French Coffee Maker, Ito Tea Set, 不鏽鋼 鹽罐 salt shaker，不鏽鋼 spice container"
+    },
+    {
+      "id": "i1795084136453",
+      "name": "器材 - 康普茶 恐怖茶 Komucha",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "",
+      "shelf": "頂層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795084369217",
+      "name": "垃圾袋 - 回收袋， 夾鏈袋",
+      "room": "廚房",
+      "storage": "水槽下櫃",
+      "container": "黑色紙盒",
+      "shelf": "下櫃",
+      "url": "",
+      "notes": "黑色紙盒(中間後面)， 回收袋 (漂白水後面)"
+    },
+    {
+      "id": "i1795084558416",
+      "name": "洗碗精",
+      "room": "廚房",
+      "storage": "水槽下櫃",
+      "container": "原裝塑膠罐",
+      "shelf": "下櫃",
+      "url": "",
+      "notes": "大號 - 中間後面"
+    },
+    {
+      "id": "i1795084629415",
+      "name": "洗菜 籃子",
+      "room": "廚房",
+      "storage": "水槽下櫃",
+      "container": "",
+      "shelf": "下櫃",
+      "url": "",
+      "notes": "中間 前面"
+    },
+    {
+      "id": "i1795084774134",
+      "name": "麵 - 麵條 noddle, Ramen (開封)",
+      "room": "客廳",
+      "storage": "客廳右下櫃-第二層",
+      "container": "原裝紙盒",
+      "shelf": "中層",
+      "url": "",
+      "notes": "風乾拉麵"
+    },
+    {
+      "id": "i1795086434037",
+      "name": "餐桌 - 餐墊 placemats （2）",
+      "room": "Storage Room",
+      "storage": "不鏽鋼架",
+      "container": "",
+      "shelf": "第二層",
+      "url": "",
+      "notes": "灰色 塑膠"
+    },
+    {
+      "id": "i1795086526419",
+      "name": "免洗 一次性 產品 - 紙杯 paper cups (多個)",
+      "room": "廚房",
+      "storage": "Counter抽屜 1",
+      "container": "",
+      "shelf": "上層",
+      "url": "",
+      "notes": "白色紙杯 後面"
+    },
+    {
+      "id": "i1795086688585",
+      "name": "廚房用品 - 隔熱 手套 kitchen glove ， 保潔膜 food wrap",
+      "room": "廚房",
+      "storage": "Counter下櫃-上層",
+      "container": "圓塑膠 大型桶",
+      "shelf": "上層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795093356072",
+      "name": "廚房工具 kitchen tools: 削皮 peeler， pizza cutter",
+      "room": "廚房",
+      "storage": "Counter下櫃-上層",
+      "container": "馬克杯",
+      "shelf": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795093797536",
+      "name": "廚房工具 kitchen tools: 封袋夾",
+      "room": "廚房",
+      "storage": "爐台上櫃-左",
+      "container": "無蓋 塑膠盒",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795094109849",
+      "name": "食物 容器 food container - 玻璃材質 glass material （大型 / big)",
+      "room": "廚房",
+      "storage": "Counter抽屜 1",
+      "container": "",
+      "shelf": "Counter抽屜-上層",
+      "url": "",
+      "notes": "玻璃 Plastic"
+    },
+    {
+      "id": "i1795094203148",
+      "name": "食物 容器 - 鋼碗 韓國碗 鋼盆",
+      "room": "廚房",
+      "storage": "Counter抽屜 1",
+      "container": "",
+      "shelf": "上層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795094411663",
+      "name": "鍋 pots (5)",
+      "room": "廚房",
+      "storage": "Counter下櫃-下層",
+      "container": "",
+      "shelf": "下層",
+      "url": "",
+      "notes": "Le Creuset(2), French Oven (blue), spaghetti tall pot，牛頭小鋼鍋"
+    },
+    {
+      "id": "i1795094897477",
+      "name": "免洗 一次性 產品 - 濕巾 筷子 塑膠調羹",
+      "room": "廚房",
+      "storage": "爐台上櫃-左",
+      "container": "無蓋 透明方形籃子",
+      "shelf": "中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795095332107",
+      "name": "食物 容器 food container - 常用 中型",
+      "room": "廚房",
+      "storage": "爐台上櫃-左",
+      "container": "",
+      "shelf": "爐台上櫃-左 中層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i34",
+      "name": "鍋子",
+      "room": "廚房",
+      "storage": "Counter下櫃-上層",
+      "container": "",
+      "shelf": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795136660030",
+      "name": "電鍋 rice cooker， 壓力鍋 pressure cooker",
+      "room": "Storage Room",
+      "storage": "米色鐵架",
+      "container": "",
+      "shelf": "第二層",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795139373056",
+      "name": "筷子 chopsticks",
+      "room": "廚房",
+      "storage": "Counter抽屜 2",
+      "container": "",
+      "shelf": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795139598940",
+      "name": "轉接頭 converter, 充電線 charging cable",
+      "room": "客廳",
+      "storage": "電視抽屜 左2",
+      "container": "有蓋透明塑膠盒",
+      "shelf": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "id": "i1795157461103",
+      "name": "飲品 飲料 - 茶包 tea bag (未開封)",
+      "room": "廚房",
+      "storage": "爐台上櫃-右",
+      "container": "塑膠盒",
+      "shelf": "第三層",
+      "url": "",
+      "notes": "Next to AroPress tool"
+    }
+  ]
+}
