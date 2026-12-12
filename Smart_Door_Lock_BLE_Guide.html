@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Door Lock — Complete User &amp; BLE Setup Guide</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 20px;
+      background: #fff;
+      border-bottom: 2px solid #eaeaea;
+      box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .page-title {
+      margin: 0 0 10px;
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 800;
+      color: #111;
+      text-align: center;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+    }
+    .nav-link {
+      color: #333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    .nav-link:hover { color: #007bff; text-decoration: underline; }
+    .part-banner {
+      background: #1b365d;
+      color: #fff;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-align: center;
+      border-bottom: 2px solid #122643;
+    }
+    .topic-section {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      background: #fff;
+      border-bottom: 2px solid #e6e6e6;
+      scroll-margin-top: 125px;
+    }
+    .topic-section:nth-of-type(even) { background: #fafafa; }
+    .left-page, .right-page {
+      flex: 1 1 420px;
+      min-width: 0;
+      padding: 26px clamp(18px, 3vw, 32px);
+    }
+    .left-page { border-right: 1px solid #eee; }
+    h2 {
+      margin: 0 0 14px;
+      color: #1b365d;
+      border-bottom: 2px solid #d4edda;
+      padding-bottom: 7px;
+      font-size: 22px;
+    }
+    h3 { margin: 22px 0 8px; color: #2c3e50; font-size: 18px; }
+    p { margin: 9px 0 13px; }
+    ul, ol { padding-left: 22px; line-height: 1.7; }
+    li { margin-bottom: 7px; }
+    .note-box {
+      background: #f8f9fa;
+      border-left: 4px solid #28a745;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 5px 5px 0;
+      line-height: 1.6;
+    }
+    .warning-box {
+      background: #fff8e8;
+      border-left: 4px solid #d39e00;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 5px 5px 0;
+      line-height: 1.6;
+    }
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+      text-align: left;
+      background: #fff;
+    }
+    .styled-table th {
+      background: #d4edda;
+      color: #155724;
+      padding: 11px 13px;
+      font-weight: 600;
+      border-bottom: 2px solid #c3e6cb;
+    }
+    .styled-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid #ddd;
+      color: #333;
+      vertical-align: top;
+    }
+    .styled-table tbody tr:nth-child(even) { background: #f9f9f9; }
+    .term { font-weight: 700; color: #2c3e50; }
+    .sequence {
+      display: inline-block;
+      margin: 5px 0;
+      padding: 8px 13px;
+      border: 1px solid #d9e2ec;
+      border-radius: 6px;
+      background: #f7fafc;
+      color: #17365d;
+      font-weight: 750;
+      letter-spacing: .04em;
+      font-size: 16px;
+      white-space: normal;
+    }
+    .sound {
+      display: inline-block;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sound-on { background: #e5f4e8; color: #176b2c; }
+    .sound-off { background: #f1f1f1; color: #444; }
+    .step-list {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+    }
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 12px 42px;
+      margin: 0 0 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #d4edda;
+      color: #155724;
+      font-weight: 700;
+    }
+
+    /* Visual Diagram Flow matching Lock-UserManual.pdf */
+    .diagram-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 8px 6px;
+      margin: 12px 0 16px;
+      padding: 14px 12px;
+      background: #fdfdfd;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+    }
+    .diag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 6px 8px;
+      border-left: 3px solid #4a5568;
+      border-right: 3px solid #4a5568;
+      border-radius: 6px;
+      background: #f4f7fa;
+    }
+    .diag-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 82px;
+      text-align: center;
+    }
+    .diag-step.wide { width: 98px; }
+    .diag-step svg {
+      width: 66px;
+      height: 66px;
+      display: block;
+    }
+    .diag-label {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1b365d;
+      line-height: 1.25;
+    }
+    .diag-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      line-height: 1.2;
+    }
+    .diag-dots {
+      align-self: center;
+      margin-top: -18px;
+      color: #b83256;
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 16px;
+      user-select: none;
+    }
+
+    .page-footer {
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 14px;
+      background: #fff;
+      border-top: 1px solid #eaeaea;
+      color: #666;
+    }
+    @media (max-width: 860px) {
+      .left-page { border-right: none; border-bottom: 1px solid #eee; }
+      .nav-links { gap: 8px 16px; }
+      .styled-table { font-size: 13px; }
+      .styled-table th, .styled-table td { padding: 8px; }
+    }
+    @media (max-width: 480px) {
+      .left-page, .right-page { flex-basis: 100%; padding: 22px 16px; }
+      .sequence { font-size: 15px; }
+      .diag-step { width: 74px; }
+      .diag-step.wide { width: 88px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG Sprite Definitions matching Lock-UserManual.pdf diagrams -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <!-- RX Receiver Module in Battery Compartment -->
+    <symbol id="icon-rx" viewBox="0 0 80 80">
+      <rect x="14" y="6" width="52" height="68" rx="4" fill="#fff" stroke="#444" stroke-width="2"/>
+      <rect x="20" y="12" width="9" height="28" rx="1.5" fill="#f1f3f5" stroke="#666" stroke-width="1.4"/>
+      <rect x="31" y="12" width="9" height="28" rx="1.5" fill="#f1f3f5" stroke="#666" stroke-width="1.4"/>
+      <rect x="42" y="12" width="9" height="28" rx="1.5" fill="#f1f3f5" stroke="#666" stroke-width="1.4"/>
+      <rect x="53" y="12" width="9" height="28" rx="1.5" fill="#f1f3f5" stroke="#666" stroke-width="1.4"/>
+      <rect x="18" y="45" width="44" height="21" rx="2.5" fill="#fff5f7" stroke="#b83256" stroke-width="2" stroke-dasharray="3,2"/>
+      <text x="40" y="59" text-anchor="middle" font-size="11" font-weight="800" fill="#b83256" font-family="sans-serif">RX</text>
+    </symbol>
+
+    <!-- Input Button (keyhole / ring icon on inside lock body) -->
+    <symbol id="icon-input" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <circle cx="34" cy="40" r="12" fill="none" stroke="#b83256" stroke-width="2.6"/>
+      <circle cx="34" cy="40" r="7.5" fill="none" stroke="#b83256" stroke-width="1.8"/>
+      <path d="M45 36.5 H64 M45 43.5 H64" stroke="#b83256" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Remote Control Keyfob -->
+    <symbol id="icon-remote" viewBox="0 0 80 80">
+      <rect x="21" y="10" width="38" height="60" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <circle cx="40" cy="20" r="2" fill="#b83256"/>
+      <circle cx="40" cy="38" r="10" fill="#fff5f7" stroke="#b83256" stroke-width="2.4"/>
+    </symbol>
+
+    <!-- A/PW Admin Network/Hierarchy Icon -->
+    <symbol id="icon-apw" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <rect x="33" y="21" width="14" height="10" rx="1.5" fill="#eef4fb" stroke="#1b365d" stroke-width="2"/>
+      <path d="M40 31 V38 M23 38 H57 M23 38 V44 M40 38 V44 M57 38 V44" stroke="#1b365d" stroke-width="2" fill="none"/>
+      <rect x="17" y="44" width="12" height="10" rx="1.5" fill="#eef4fb" stroke="#1b365d" stroke-width="2"/>
+      <rect x="34" y="44" width="12" height="10" rx="1.5" fill="#eef4fb" stroke="#1b365d" stroke-width="2"/>
+      <rect x="51" y="44" width="12" height="10" rx="1.5" fill="#eef4fb" stroke="#1b365d" stroke-width="2"/>
+    </symbol>
+
+    <!-- A/PW Change Circular Arrow Icon -->
+    <symbol id="icon-apw-change" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <rect x="33" y="25" width="14" height="9" rx="1.5" fill="#fff5f7" stroke="#b83256" stroke-width="1.8"/>
+      <rect x="20" y="42" width="11" height="9" rx="1.5" fill="#fff5f7" stroke="#b83256" stroke-width="1.8"/>
+      <rect x="34.5" y="42" width="11" height="9" rx="1.5" fill="#fff5f7" stroke="#b83256" stroke-width="1.8"/>
+      <rect x="49" y="42" width="11" height="9" rx="1.5" fill="#fff5f7" stroke="#b83256" stroke-width="1.8"/>
+      <path d="M27 21 A19 19 0 0 1 55 23" stroke="#b83256" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <polygon points="56,19 58,26 51,25" fill="#b83256"/>
+      <path d="M53 58 A19 19 0 0 1 25 56" stroke="#b83256" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <polygon points="24,60 22,53 29,54" fill="#b83256"/>
+    </symbol>
+
+    <!-- CARD Contact Reader Icon -->
+    <symbol id="icon-card" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <rect x="22" y="24" width="36" height="24" rx="3" fill="#fff5f7" stroke="#b83256" stroke-width="2.2"/>
+      <text x="40" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b83256" font-family="sans-serif">CARD</text>
+      <line x1="25" y1="41" x2="55" y2="41" stroke="#b83256" stroke-width="1.6"/>
+    </symbol>
+
+    <!-- Keypad: * highlighted -->
+    <symbol id="icon-pad-star" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#333">
+        <text x="26" y="27">1</text><text x="40" y="27">2</text><text x="54" y="27">3</text>
+        <text x="26" y="39">4</text><text x="40" y="39">5</text><text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63" fill="#b83256" font-size="15" font-weight="900">*</text>
+        <text x="40" y="63">0</text><text x="54" y="63">#</text>
+      </g>
+    </symbol>
+
+    <!-- Keypad: 0, # highlighted -->
+    <symbol id="icon-pad-0hash" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#333">
+        <text x="26" y="27">1</text><text x="40" y="27">2</text><text x="54" y="27">3</text>
+        <text x="26" y="39">4</text><text x="40" y="39">5</text><text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63">*</text>
+        <text x="40" y="63" fill="#b83256" font-weight="900">0</text>
+        <text x="54" y="63" fill="#b83256" font-weight="900">#</text>
+      </g>
+    </symbol>
+
+    <!-- Keypad: 1, # highlighted -->
+    <symbol id="icon-pad-1hash" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#333">
+        <text x="26" y="27" fill="#b83256" font-weight="900">1</text>
+        <text x="40" y="27">2</text><text x="54" y="27">3</text>
+        <text x="26" y="39">4</text><text x="40" y="39">5</text><text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63">*</text><text x="40" y="63">0</text>
+        <text x="54" y="63" fill="#b83256" font-weight="900">#</text>
+      </g>
+    </symbol>
+
+    <!-- Keypad: 5 highlighted -->
+    <symbol id="icon-pad-5" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#333">
+        <text x="26" y="27">1</text><text x="40" y="27">2</text><text x="54" y="27">3</text>
+        <text x="26" y="39">4</text>
+        <text x="40" y="39" fill="#b83256" font-weight="900">5</text>
+        <text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63">*</text><text x="40" y="63">0</text><text x="54" y="63">#</text>
+      </g>
+    </symbol>
+
+    <!-- Keypad: 0 highlighted -->
+    <symbol id="icon-pad-0" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#333">
+        <text x="26" y="27">1</text><text x="40" y="27">2</text><text x="54" y="27">3</text>
+        <text x="26" y="39">4</text><text x="40" y="39">5</text><text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63">*</text>
+        <text x="40" y="63" fill="#b83256" font-weight="900">0</text>
+        <text x="54" y="63">#</text>
+      </g>
+    </symbol>
+
+    <!-- Keypad: 2 highlighted -->
+    <symbol id="icon-pad-2" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#333">
+        <text x="26" y="27">1</text>
+        <text x="40" y="27" fill="#b83256" font-weight="900">2</text>
+        <text x="54" y="27">3</text>
+        <text x="26" y="39">4</text><text x="40" y="39">5</text><text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63">*</text><text x="40" y="63">0</text><text x="54" y="63">#</text>
+      </g>
+    </symbol>
+
+    <!-- Keypad: All digits active (Password input) -->
+    <symbol id="icon-pad-all" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle" fill="#1b365d">
+        <text x="26" y="27">1</text><text x="40" y="27">2</text><text x="54" y="27">3</text>
+        <text x="26" y="39">4</text><text x="40" y="39">5</text><text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63">*</text><text x="40" y="63">0</text><text x="54" y="63">#</text>
+      </g>
+    </symbol>
+
+    <!-- Keypad: Digits + # highlighted (Multiple Password input) -->
+    <symbol id="icon-pad-all-hash" viewBox="0 0 80 80">
+      <rect x="12" y="12" width="56" height="56" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+      <g font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle" fill="#1b365d">
+        <text x="26" y="27">1</text><text x="40" y="27">2</text><text x="54" y="27">3</text>
+        <text x="26" y="39">4</text><text x="40" y="39">5</text><text x="54" y="39">6</text>
+        <text x="26" y="51">7</text><text x="40" y="51">8</text><text x="54" y="51">9</text>
+        <text x="26" y="63">*</text><text x="40" y="63">0</text>
+        <text x="54" y="63" fill="#b83256" font-weight="900">#</text>
+      </g>
+    </symbol>
+  </svg>
+
+  <nav class="top-nav">
+    <h1 class="page-title">Smart Door Lock — Complete User &amp; BLE Setup Guide</h1>
+    <div class="nav-links">
+      <a href="#ble-overview" class="nav-link">BLE Overview</a>
+      <a href="#register" class="nav-link">Register Lock to Tuya</a>
+      <a href="#sound" class="nav-link">BLE &amp; Sound Signals</a>
+      <a href="#phone" class="nav-link">Lost / New Phone</a>
+      <a href="#gateway" class="nav-link">BLE Gateway</a>
+      <a href="#admin-password" class="nav-link">Admin Password [A/PW]</a>
+      <a href="#user-passwords" class="nav-link">User Passwords</a>
+      <a href="#cards" class="nav-link">Cards</a>
+      <a href="#otp" class="nav-link">One-Time Password</a>
+    </div>
+  </nav>
+
+  <div class="part-banner">Part I — BLE &amp; Tuya App Setup</div>
+
+  <section id="ble-overview" class="topic-section">
+    <div class="left-page">
+      <h2>1. BLE Overview — 藍牙功能簡介</h2>
+      <p><strong>BLE</strong> stands for <strong>Bluetooth Low Energy</strong>（低功耗藍牙）. In this door-lock guide, BLE is used to connect the door lock with the <strong>Tuya</strong> mobile app.</p>
+      <table class="styled-table">
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="term">BLE function</td><td>Bluetooth capability of the door lock. It can be activated or deactivated.</td></tr>
+          <tr><td class="term">BLE standby mode</td><td>A temporary ready state used when adding or registering the lock in the Tuya app.</td></tr>
+          <tr><td class="term">Tuya app</td><td>The mobile app used to add and manage the door lock.</td></tr>
+          <tr><td class="term">BLE Gateway</td><td>An additional device required for controlling the lock remotely.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="right-page">
+      <h2>BLE Function vs. BLE Standby Mode</h2>
+      <div class="note-box">
+        <strong>BLE function ON:</strong> Bluetooth capability is activated on the lock.
+      </div>
+      <div class="note-box">
+        <strong>BLE standby mode:</strong> The lock is placed in a ready state so the Tuya app can discover and register it.
+      </div>
+      <p>These are related but different operations. The registration instructions in the manual specifically require the lock to enter BLE standby mode before adding it in the app.</p>
+      <div class="warning-box">
+        <strong>Manual limitation:</strong> The supplied instructions do not state how long BLE standby mode lasts or whether it ends automatically.
+      </div>
+    </div>
+  </section>
+
+  <section id="register" class="topic-section">
+    <div class="left-page">
+      <h2>2. Registering a Door Lock to Tuya app</h2>
+      <ol class="step-list">
+        <li>Download <strong>Tuya</strong> from the App Store.</li>
+        <li>Open the app and click <strong>“Add device”</strong>.</li>
+        <li>Select <strong>“Camera &amp; Lock” → “Lock (BLE)”</strong>.</li>
+        <li>
+          Set the door lock to BLE standby mode by entering:
+          <br><span class="sequence">Input button → 0 → # → 2 → 3 → *</span>
+          <div class="warning-box">
+        <strong>Caution:</strong> Connect the lock to the app <strong>before the number light of the lock turns off</strong>.
+      </div>
+        </li>
+        <li>In the app, check <strong>“enable Bluetooth distribution”</strong>, then go to <strong>“Move”</strong>.</li>
+        <li>Click <strong>“Done”</strong> after the door lock has been added successfully.</li>
+      </ol>
+    </div>
+    <div class="right-page">
+      <h2>2. Registration sequence at a glance</h2>
+      <table class="styled-table">
+        <thead><tr><th>Stage</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td class="term">Prepare</td><td>Install and open Tuya app.</td></tr>
+          <tr><td class="term">Select device</td><td>Camera &amp; Lock → Lock (BLE).</td></tr>
+          <tr><td class="term">Standby</td><td>Enter the BLE standby sequence on the lock.</td></tr>
+          <tr><td class="term">Connect</td><td>Complete the app connection while the lock's number light is still on.</td></tr>
+          <tr><td class="term">Finish</td><td>Click Done after successful addition.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sound" class="topic-section">
+    <div class="left-page">
+      <h2>3. Activate / Deactivate BLE</h2>
+      <p>Use the following keypad sequence to switch the BLE function on or off:</p>
+      <div class="sequence">Input button → 0 → # → 2 → 2 → *</div>
+      <p>The sound produced by the lock tells you which state has been selected.</p>
+      <table class="styled-table">
+        <thead><tr><th>Sound</th><th>Meaning</th><th>BLE state</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="sound sound-off">Beep</span></td>
+            <td>Deactivating BLE</td>
+            <td><strong>OFF</strong></td>
+          </tr>
+          <tr>
+            <td><span class="sound sound-on">Diriring</span></td>
+            <td>Activating BLE</td>
+            <td><strong>ON</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="right-page">
+      <h2>Understanding the Sound Signals</h2>
+      <div class="note-box">
+        <strong><span class="sound sound-on">Diriring</span> = BLE activation</strong><br>
+        The lock is confirming that its BLE function is being activated.
+      </div>
+      <div class="note-box">
+        <strong><span class="sound sound-off">Beep</span> = BLE deactivation</strong><br>
+        The lock is confirming that its BLE function is being deactivated.
+      </div>
+      <p><strong>Remember:</strong> These sounds indicate the BLE function's activation state. They are not the same as the separate BLE standby-mode procedure used for app registration.</p>
+    </div>
+  </section>
+
+  <section id="phone" class="topic-section">
+    <div class="left-page">
+      <h2>4. If You Lose Your Phone</h2>
+      <p>For safety, the manual instructs you to completely disconnect the BLE app from the door lock.</p>
+      <div class="sequence">Input button → 0 → # → 2 → 4 → *</div>
+      <h3>If You Find the Lost Phone Again</h3>
+      <p>The manual states that the door lock is not automatically deleted from the app list. Delete the lock from the app and register it again.</p>
+    </div>
+    <div class="right-page">
+      <h2>5. Register on an Existing or New Phone</h2>
+      <ol class="step-list">
+        <li>
+          Activate the BLE function on the door lock:
+          <br><span class="sequence">Input button → 0 → # → 2 → 2 → *</span>
+          <br><span class="sound sound-on">Diriring = activating BLE</span>
+        </li>
+        <li>
+          Set the door lock to BLE standby mode:
+          <br><span class="sequence">Input button → 0 → # → 2 → 3 → 3 → *</span>
+        </li>
+        <li>Re-register the door lock in the Tuya app.</li>
+      </ol>
+      <div class="note-box">
+        The same BLE activation and standby steps are specified for registering the lock on an existing phone or a new phone.
+      </div>
+    </div>
+  </section>
+
+  <section id="gateway" class="topic-section">
+    <div class="left-page">
+      <h2>6. BLE Gateway — 遠端控制</h2>
+      <p>According to the manual, a <strong>BLE Gateway</strong> is required if you want to control the door lock from a distance.</p>
+      <ul>
+        <li>Purchase the BLE Gateway separately.</li>
+        <li>Register the gateway in the Tuya app for use.</li>
+      </ul>
+    </div>
+    <div class="right-page">
+      <h2>BLE Quick Reference — 快速查表</h2>
+      <table class="styled-table">
+        <thead><tr><th>Purpose</th><th>Keypad sequence</th></tr></thead>
+        <tbody>
+          <tr><td class="term">BLE activation / deactivation</td><td>Input button → 0 → # → 2 → 2 → *</td></tr>
+          <tr><td class="term">BLE standby mode</td><td>Input button → 0 → # → 2 → 3 → *</td></tr>
+          <tr><td class="term">Disconnect BLE app (lost phone)</td><td>Input button → 0 → # → 2 → 4 → *</td></tr>
+        </tbody>
+      </table>
+      <div class="warning-box">
+        <strong>Important:</strong> The keypad sequences above are transcribed from the supplied one-page Lock-BLE instruction sheet. Follow the sound indication and app prompts described in that manual.
+      </div>
+    </div>
+  </section>
+
+  <div class="part-banner">Part II — Use in Administrator mode / 管理員模式下</div>
+
+  <section id="admin-password" class="topic-section">
+    <div class="left-page">
+      <h2>7.1. 進入 Administrator Password [A/PW] Setting</h2>
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(1 short beeps)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-0hash"/></svg>
+          <span class="diag-label">0,# button</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-apw"/></svg>
+          <span class="diag-label">A/PW</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+        
+      </div>
+      <strong>Use in Administrator mode / 進入管理員模式:</strong>
+  <p>In Administrator Mode, it always make <strong>two short beep sound</strong> whenever "Input button" is pressed.<br>
+  Administrator PW [A/PW] can be used to unlock the door like the same way of User password [U/PW]</p>
+    </div>
+    <div class="right-page">
+      <h2>7.2. 更改 Administrator Password Changing</h2>
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(2 short beeps)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">•••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-apw-change"/></svg>
+          <span class="diag-label">anew A/PW</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="user-passwords" class="topic-section">
+    <div class="left-page">
+      <h2>8. User Password Setting</h2>
+      8.1. 進入管理員模式 as <a href=#admin-password>Step 7.1</a><br>
+      8.2.A 設一個密碼
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(2 beeps)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">•••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step wide">
+          <svg><use href="#icon-pad-all"/></svg>
+          <span class="diag-label">desired password</span>
+          <span class="diag-sub">(3~19digits)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+      </div>
+
+      8.2.B 或 設多個個密碼
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(2 beep)</span>
+        </div>
+        <span class="diag-dots">••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-all-hash"/></svg>
+          <span class="diag-label">1st password</span>
+          <span class="diag-sub">&amp; #</span>
+        </div>
+        <span class="diag-dots">••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-all-hash"/></svg>
+          <span class="diag-label">2nd password</span>
+          <span class="diag-sub">&amp; #</span>
+        </div>
+        <span class="diag-dots">••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-all-hash"/></svg>
+          <span class="diag-label">3rd password</span>
+          <span class="diag-sub">&amp; #</span>
+        </div>
+        <span class="diag-dots">••••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-all-hash"/></svg>
+          <span class="diag-label">10th password</span>
+          <span class="diag-sub">&amp; #</span>
+        </div>
+      </div>
+      <ul>
+        <li><strong>※</strong> Up to <strong>10 passwords</strong> in <strong>3~19 digits</strong> can be saved.</li>
+        <li><strong>※</strong> Whenever a new password is registered, the number of saved passwords is displayed on the screen.</li>
+        <li><strong>※</strong> If you want to stop registration, press <strong>* button</strong> to exit the registration process.</li>
+      </ul>
+    </div>
+    <div class="right-page">
+      <h2>8. Deleting All Passwords — 刪除全部密碼</h2>
+      <h3>All passwords deleting at a time</h3>
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(beep)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">•••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-0"/></svg>
+          <span class="diag-label">0 button</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-2"/></svg>
+          <span class="diag-label">2 button</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+      </div>
+      <div class="warning-box">
+        <strong>※ Individual deletion is not possible.</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards" class="topic-section">
+    <div class="left-page">
+      <h2>9. Cards Registering / Deleting [Applied model only]</h2>
+      9.1. 進入管理員模式 as <a href=#admin-password>Step 7.1</a><br>
+      9.2. Registering Cards (Up to 60 cards)
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(2 short beeps)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">•••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step wide">
+          <svg><use href="#icon-card"/></svg>
+          <span class="diag-label">Contact card</span>
+          <span class="diag-sub">one by one</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+      </div>
+    </div>
+    <div class="right-page">
+      <h2>9. Deleting Cards — 刪除門禁卡</h2>
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(2 short beeps)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">•••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-0"/></svg>
+          <span class="diag-label">0 button twice</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+      </div>
+      <div class="warning-box">
+        <strong>※ Important:</strong>
+        <ul style="margin: 6px 0 0;">
+          <li>When deleting, <strong>all registered cards will be removed</strong>, and you need to re-register the cards you want to use.</li>
+          <li><strong>Individual deletion is not possible.</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="otp" class="topic-section">
+    <div class="left-page">
+      <h2>10. One-Time Password Setting </h2>
+      <h3>Setting one -time password</h3>
+      <div class="note-box">
+        <strong>※</strong> It is disposed after a single use.
+      </div>
+      10.1 進入管理員模式<br>
+      10.2 Setting
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(2 beep)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">•••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-1hash"/></svg>
+          <span class="diag-label">1, # button</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step wide">
+          <svg><use href="#icon-pad-all"/></svg>
+          <span class="diag-label">Desired one-time</span>
+          <span class="diag-sub">Password</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+      </div>
+    </div>
+    <div class="right-page">
+      <h2>10. One-Time Password Deleting</h2>
+      <h3>Deleting forcedly one-time password</h3>
+      <div class="diagram-flow">
+        <div class="diag-step">
+          <svg><use href="#icon-input"/></svg>
+          <span class="diag-label">Input button</span>
+          <span class="diag-sub">(beep)</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-group">
+          <div class="diag-step">
+            <svg><use href="#icon-apw"/></svg>
+            <span class="diag-label">A/PW</span>
+          </div>
+          <span class="diag-dots">•••</span>
+          <div class="diag-step">
+            <svg><use href="#icon-pad-star"/></svg>
+            <span class="diag-label">* button</span>
+          </div>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-1hash"/></svg>
+          <span class="diag-label">1, # button</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-0"/></svg>
+          <span class="diag-label">0 button twice</span>
+        </div>
+        <span class="diag-dots">•••</span>
+        <div class="diag-step">
+          <svg><use href="#icon-pad-star"/></svg>
+          <span class="diag-label">* button</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doorlock-menu-quick" class="topic-section">
+    <div class="left-page">
+      <h2>User Manual Quick Reference — 快速查表</h2>
+      <table class="styled-table">
+        <thead><tr><th>Function</th><th>Keypad / Action Sequence</th></tr></thead>
+        <tbody>
+          <tr><td class="term">進入管理員模式</td><td>Input button (1 short beeps) → 0, # → A/PW → *</td></tr>
+          <tr><td class="term">Change Admin Password</td><td>Input button (2 short beeps) → [A/PW → *] → anew A/PW → *</td></tr>
+          <tr><td class="term">Single User Password </td><td>Input button (2 beeps) → [A/PW → *] → password → *<br>(3~19 digits)</td></tr>
+          <tr><td class="term">Multiple User Passwords </td><td>Input button (2 beeps) → [A/PW → *] → PW1 &amp; # → PW2 &amp; # … (* to exit)<br>(up to 10)</td></tr>
+          <tr><td class="term">Delete All User Passwords</td><td>Input button (beep) → [A/PW → *] → 0 → 2 → *</td></tr>
+          <tr><td class="term">Register Cards (up to 60)</td><td>Input button (2 short beeps) → [A/PW → *] → Contact card(s) → *</td></tr>
+          <tr><td class="term">Delete All Cards</td><td>Input button (2 short beeps) → [A/PW → *] → 0 → 0 → *</td></tr>
+          <tr><td class="term">Set One-Time Password</td><td>Input button (2 beeps) → [A/PW → *] → 1, # → OTP → *</td></tr>
+          <tr><td class="term">Force-Delete One-Time Password</td><td>Input button (beep) → [A/PW → *] → 1, # → 0 → 0 → *</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="right-page">
+      
+
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <div><strong>Smart Door Lock — Complete User &amp; BLE Setup Guide</strong></div>
+    <div style="margin-top:6px;">Compiled from the supplied “Lock-BLE.pdf” and “Lock-UserManual.pdf” instruction sheets.</div>
+  </footer>
+
+</body>
+</html>
