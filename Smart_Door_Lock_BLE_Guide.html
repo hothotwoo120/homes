@@ -437,6 +437,7 @@
   <section id="ble-overview" class="topic-section">
     <div class="left-page">
       <h2>Model</h2>
+      <div class="note-box">
 Korean Manufacturer & Model Details<br>
 Manufacturer: EVERNET Co., Ltd. ((주)에버넷), based in Incheon, South Korea.<br>
 Brand Name: LOGHOME.<br>
@@ -446,6 +447,9 @@ SKN: SmartKey (RFID card) + Key (mechanical override key) + Number (PIN keypad).
 BLE-A / TUYA BLE: Equipped with Evernet's Tuya Bluetooth Low Energy (BLE) communication module.<br>
 BK: Black finish.<br>
 제조년월: 202411: Manufactured in November 2024.<br>
+      </div>
+    </div> <!-- left-page end -->
+    <div class="right-page">
       <h2>1. BLE Overview — 藍牙功能簡介</h2>
       <p><strong>BLE</strong> stands for <strong>Bluetooth Low Energy</strong>（低功耗藍牙）. In this door-lock guide, BLE is used to connect the door lock with the <strong>Tuya</strong> mobile app.</p>
       <table class="styled-table">
@@ -458,19 +462,6 @@ BK: Black finish.<br>
         </tbody>
       </table>
     </div>
-    <div class="right-page">
-      <h2>BLE Function vs. BLE Standby Mode</h2>
-      <div class="note-box">
-        <strong>BLE function ON:</strong> Bluetooth capability is activated on the lock.
-      </div>
-      <div class="note-box">
-        <strong>BLE standby mode:</strong> The lock is placed in a ready state so the Tuya app can discover and register it.
-      </div>
-      <p>These are related but different operations. The registration instructions in the manual specifically require the lock to enter BLE standby mode before adding it in the app.</p>
-      <div class="warning-box">
-        <strong>Manual limitation:</strong> The supplied instructions do not state how long BLE standby mode lasts or whether it ends automatically.
-      </div>
-    </div>
   </section>
 
   <section id="register" class="topic-section">
@@ -479,16 +470,18 @@ BK: Black finish.<br>
       <ol class="step-list">
         <li>Download <strong>Tuya</strong> from the App Store.</li>
         <li>Open the app and click <strong>“Add device”</strong>.</li>
-        <li>Select <strong>“Camera &amp; Lock” → “Lock (BLE)”</strong>.</li>
+        <li>Select <strong>“Camera &amp; Lock” → “Lock”</strong> to start scan and discover.</li>
         <li>
+          Activate BLE by entering:
+          <br><span class="sequence">Input button → 0 → # → 2 → <font color=darkgreen>3</font> → *</span>
           Set the door lock to BLE standby mode by entering:
-          <br><span class="sequence">Input button → 0 → # → 2 → 3 → *</span>
-          <div class="warning-box">
-        <strong>Caution:</strong> Connect the lock to the app <strong>before the number light of the lock turns off</strong>.
-      </div>
+          <br><span class="sequence">Input button → 0 → # → 2 → <font color=darkgreen>3</font> → *</span>
+          <br> If Tuya App does not discover the lock, activate BLE:
+          <br><span class="sequence">Input button → 0 → # → 2 → <font color=red>2</font> → *</span>
+
         </li>
-        <li>In the app, check <strong>“enable Bluetooth distribution”</strong>, then go to <strong>“Move”</strong>.</li>
-        <li>Click <strong>“Done”</strong> after the door lock has been added successfully.</li>
+        <li>When Tuya App discovers the Door Lock, click the icon.</li>
+        <li>Click <strong>assocate</strong> if you are asked, to assocate the BLE Door Lock to BLE Gateway.</li>
       </ol>
     </div>
     <div class="right-page">
