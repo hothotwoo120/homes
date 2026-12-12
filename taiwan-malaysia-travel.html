@@ -39,19 +39,18 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
-    .nav-links {
+   /* Navigation links positioned below the title */
+    /* Container for navigation rows */
+    .nav-rows {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 32px;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
-    .nav-link {
-      color: #333333;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 16px;
-      transition: color 0.2s ease;
+    .nav-links {
+      display: flex;
+      gap: 50px;
     }
 
     .nav-link:hover {
