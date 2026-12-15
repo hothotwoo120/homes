@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Party Prep &amp; Menu · 聖誕派對備料與菜單指南 (6 人份)</title>
+<style>
+  :root {
+    --bg-page: #fdfbfa;
+    --bg-card: #ffffff;
+    --bg-accent: #faf5ef;
+    --bg-note: #f5f8f6;
+    --ink-main: #1b1715;
+    --ink-sub: #3b332e;
+    --ink-muted: #665b53;
+    --holly-green: #1e4d3b;
+    --berry-red: #9e2a2b;
+    --warm-gold: #9c6615;
+    --plum-accent: #5a3e6b;
+    --border-soft: #dfd4c5;
+    --shadow-card: 0 8px 24px rgba(27, 23, 21, 0.07);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16.5px;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--ink-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(140deg, #16382b 0%, #1e4d3b 52%, #5c1d21 100%);
+    color: #fffdf9;
+    padding: 3rem 1.2rem 2.5rem;
+    text-align: center;
+    border-bottom: 4px solid var(--warm-gold);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(255, 253, 249, 0.35);
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+    color: #f5e5c8;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.02rem;
+    color: #efe5d8;
+    max-width: 860px;
+    margin: 0 auto 1.3rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-meta span {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 0.32rem 0.85rem;
+    border-radius: 6px;
+  }
+
+  /* Sticky Navigation */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 251, 250, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 0.55rem 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 0.45rem;
+  }
+
+  .sticky-nav a {
+    text-decoration: none;
+    color: var(--ink-sub);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+  }
+
+  .sticky-nav a:hover {
+    background: var(--holly-green);
+    color: #fff;
+  }
+
+  /* Container & Cards */
+  .container {
+    max-width: 1120px;
+    width: 94%;
+    margin: 0 auto;
+    padding: 1.8rem 0.4rem 3.5rem;
+  }
+
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 1.7rem 1.85rem;
+    margin-bottom: 1.8rem;
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: 4.5rem;
+  }
+
+  .panel h2 {
+    font-size: 1.42rem;
+    color: var(--holly-green);
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--bg-accent);
+  }
+
+  h3.sub-title {
+    font-size: 1.12rem;
+    color: var(--berry-red);
+    margin: 1.3rem 0 0.55rem;
+    padding-left: 0.6rem;
+    border-left: 4px solid var(--warm-gold);
+  }
+
+  p {
+    color: var(--ink-sub);
+    margin-bottom: 0.65rem;
+  }
+
+  ul, ol {
+    padding-left: 1.35rem;
+    color: var(--ink-sub);
+    margin-bottom: 0.75rem;
+  }
+
+  li {
+    margin-bottom: 0.32rem;
+  }
+
+  /* Checklist Styling */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.1rem;
+    margin-top: 0.6rem;
+  }
+
+  .check-box {
+    background: var(--bg-accent);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .check-box h4 {
+    color: var(--holly-green);
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .check-box label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+    color: var(--ink-sub);
+    margin-bottom: 0.42rem;
+    cursor: pointer;
+  }
+
+  .check-box input[type="checkbox"] {
+    margin-top: 0.28rem;
+    accent-color: var(--holly-green);
+    flex: 0 0 auto;
+  }
+
+  /* Tables */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.7rem 0 1.1rem;
+    font-size: 0.94rem;
+  }
+
+  .ref-table th,
+  .ref-table td {
+    border: 1px solid var(--border-soft);
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .ref-table th {
+    background: var(--bg-accent);
+    color: var(--ink-main);
+    font-weight: 700;
+  }
+
+  .phase-row td {
+    background: #f2ece3;
+    font-weight: 700;
+    color: var(--berry-red);
+  }
+
+  .time-pill {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--holly-green);
+    white-space: nowrap;
+  }
+
+  /* Callouts & Recipe Cards */
+  .note-box {
+    background: var(--bg-note);
+    border-left: 4px solid var(--holly-green);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 0.85rem 0;
+  }
+
+  .note-box h4 {
+    color: var(--holly-green);
+    margin-bottom: 0.4rem;
+    font-size: 1.02rem;
+  }
+
+  .callout {
+    background: var(--bg-accent);
+    border-left: 4px solid var(--warm-gold);
+    border-radius: 0 8px 8px 0;
+    padding: 0.95rem 1.2rem;
+    margin: 0.9rem 0;
+    font-size: 0.95rem;
+  }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.15rem;
+    margin-top: 0.75rem;
+  }
+
+  .course-card {
+    background: #fffdfb;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 1.2rem 1.3rem;
+  }
+
+  .course-card h3 {
+    color: var(--berry-red);
+    font-size: 1.12rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dashed var(--border-soft);
+  }
+
+  .course-card h4 {
+    color: var(--holly-green);
+    font-size: 0.98rem;
+    margin: 0.65rem 0 0.3rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    padding: 1rem 0 2.5rem;
+  }
+
+  @media (max-width: 720px) {
+    .panel { padding: 1.25rem 1rem; }
+    .sticky-nav a { font-size: 0.82rem; padding: 0.25rem 0.65rem; }
+  }
+
+  @media print {
+    .sticky-nav { display: none; }
+    .panel { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">6-Guest Holiday Gathering · 6 人聖誕聚會指南</div>
+  <h1>Christmas Party Prep &amp; Menu</h1>
+  <p class="hero-subtitle">A. 芒果酪梨沙拉 · B. 奇亞籽鹹味克菲爾沾醬 · C. 起司與小食拼盤 · D. DIY 納豆蓋飯／茶泡飯 · E. 康普茶／綠茶／清酒 · F. 紅豆白木耳桂圓薏米湯</p>
+  <div class="hero-meta">
+    <span>🎄 6 人份菜單</span>
+    <span>🛒 已扣除現有庫存</span>
+    <span>🕒 19:00 迎賓節奏</span>
+  </div>
+</header>
+
+<nav class="sticky-nav" aria-label="頁面導覽">
+  <a href="#shopping-list">一、採購與庫存清單</a>
+  <a href="#seasoning-cheat-sheet">二、調味料比例小抄</a>
+  <a href="#prep-schedule">三、備料與出餐時間表</a>
+  <a href="#recipes-courses">四、菜色與作法 (A–F)</a>
+</nav>
+
+<main class="container">
+
+  <!-- SECTION 1: SHOPPING & INVENTORY -->
+  <section id="shopping-list" class="panel">
+    <h2>一、6 人份最終採購與檢查清單</h2>
+    <p>這份清單已扣掉你手邊現有的食材（自製納豆、克菲爾、蒜頭蜂蜜、味醂、康普茶、蝦餅、海苔香鬆），可直接勾選對照採買與確認份量。</p>
+
+    <div class="checklist-grid">
+      <div class="check-box">
+        <h4>1. 生鮮蔬果類（聚會前 1–2 天採買）</h4>
+        <label><input type="checkbox"> 熟芒果：3 顆（選香氣足、微軟的，做沙拉用）</label>
+        <label><input type="checkbox"> 酪梨（Avocado）：3 顆（選剛好成熟、微軟不爛的，沙拉與納豆飯共用）</label>
+        <label><input type="checkbox"> 紫洋蔥（Red Onion）：1 小顆（沙拉用）</label>
+        <label><input type="checkbox"> 新鮮香菜（Cilantro）：1 小把（沙拉與克菲爾醬共用）</label>
+        <label><input type="checkbox"> 小黃瓜（日本青瓜）：2–3 條（一半切條配沾醬，一半切丁或配納豆）</label>
+        <label><input type="checkbox"> 青蔥：1 小把（切蔥花，給克菲爾醬和納豆茶泡飯用）</label>
+        <label><input type="checkbox"> 青檸（Lime）：3–4 顆（榨汁調沙拉醬與克菲爾醬，也可切幾片泡康普茶）</label>
+        <label><input type="checkbox"> 辣椒／指天椒（Chili Padi，可選）：1–2 根（喜歡微辣的話，加在沙拉或克菲爾醬裡很提味）</label>
+      </div>
+
+      <div class="check-box">
+        <h4>2. 乾貨、乳製品與主食類</h4>
+        <label><input type="checkbox"> 白米（日本珍珠米或一般香米）：3–4 量米杯（煮 6 人份白飯）</label>
+        <label><input type="checkbox"> 奇亞籽（Chia Seeds）：約 2–3 大匙（用來濃稠化克菲爾沾醬）</label>
+        <label><input type="checkbox"> 蘇打餅乾／水餅（Water Crackers / Cream Crackers）：1 盒（配鹹味克菲爾沾醬）</label>
+        <label><input type="checkbox"> 烤海苔片（Roasted Nori）：1 小包（手捲納豆或剪絲撒茶泡飯）</label>
+        <label><input type="checkbox"> 綜合堅果（腰果、杏仁等，可選）：1 小包（拌蒜頭蜂蜜烤香當下酒小食）</label>
+      </div>
+
+      <div class="check-box">
+        <h4>3. 甜點乾貨類（紅豆白木耳桂圓薏米湯｜6 人份）</h4>
+        <label><input type="checkbox"> 紅豆：150 克（約 1 量米杯）</label>
+        <label><input type="checkbox"> 白木耳（乾品）：15–20 克（約半朵至 1 小朵）</label>
+        <label><input type="checkbox"> 薏米（洋薏米或生熟薏米）：80 克（約半量米杯）</label>
+        <label><input type="checkbox"> 桂圓乾（龍眼乾）：40–50 克（約 15–20 顆）</label>
+        <label><input type="checkbox"> 紅棗（可選）：5–6 顆</label>
+        <label><input type="checkbox"> 冰糖：40–60 克</label>
+      </div>
+
+      <div class="check-box">
+        <h4>4. 飲品與調味料檢查（確認家裡庫存足夠）</h4>
+        <label><input type="checkbox"> 日式綠茶（茶葉或茶包）：足夠沖泡 1–2 大壺（當飲料兼茶泡飯湯底）</label>
+        <label><input type="checkbox"> 一般醬油（生抽）：至少 4 大匙（調納豆醬汁用）</label>
+        <label><input type="checkbox"> Wasabi（山葵醬）：1 條（替代黃芥末配納豆）</label>
+        <label><input type="checkbox"> 橄欖油（或酪梨油）：2–3 大匙（調芒果酪梨沙拉醬）</label>
+        <label><input type="checkbox"> 基本調味：鹽、黑胡椒、黑／白芝麻（點綴克菲爾醬與納豆飯）</label>
+      </div>
+
+      <div class="check-box">
+        <h4>5. 手邊已備妥的靈魂食材（記得檢查份量）</h4>
+        <label><input type="checkbox"> 自製納豆：250–300 克（約 15–18 大匙）</label>
+        <label><input type="checkbox"> 克菲爾（Kefir）：約 1.5–2 杯（250ml 量杯）</label>
+        <label><input type="checkbox"> 蒜頭蜂蜜（Garlic Honey）：1 罐（沙拉醬＋克菲爾醬＋烤堅果共用）</label>
+        <label><input type="checkbox"> 味醂（Mirin）：至少 2 大匙</label>
+        <label><input type="checkbox"> 現成海苔香鬆（Furikake）：1 罐／包</label>
+        <label><input type="checkbox"> Keropok Udang（蝦餅）：1 包（聚會前炸好或買現成脆的）</label>
+        <label><input type="checkbox"> 康普茶（Kombucha）：6 人份（提前放冰箱冰透）</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SEASONING CHEAT SHEET -->
+  <section id="seasoning-cheat-sheet" class="panel">
+    <h2>二、6 人份精準調味料比例小抄</h2>
+    <p>已經把蒜頭蜂蜜、奇亞籽與克菲爾都算進去了，聚會當天照著量就能直接上桌。</p>
+
+    <h3 class="sub-title">1. 芒果酪梨沙拉醬汁（6 人份）</h3>
+    <ul>
+      <li><strong>新鮮青檸汁：</strong>3 – 4 大匙（可加一點點青檸皮屑更香）</li>
+      <li><strong>橄欖油或酪梨油：</strong>2 – 3 大匙</li>
+      <li><strong>蒜頭蜂蜜：</strong>1.5 – 2 茶匙（先加 1.5 茶匙試味，再決定要不要加到 2 茶匙）</li>
+      <li><strong>鹽：</strong>約 ½ 茶匙（先放一點，拌勻後試味再補）</li>
+      <li><strong>黑胡椒：</strong>少許（依喜好）</li>
+    </ul>
+    <p><strong>小提醒：</strong>沙拉料用 3 顆芒果＋2–3 顆酪梨＋約 3–4 大匙切碎紫洋蔥＋⅓ 杯香菜；酪梨最後切開再拌進去，才不會變黑或被壓爛。</p>
+
+    <h3 class="sub-title">2. 奇亞籽鹹味克菲爾沾醬（6 人份）</h3>
+    <ul>
+      <li><strong>克菲爾（Kefir）：</strong>1.5 – 2 杯（約 375–500 ml）</li>
+      <li><strong>奇亞籽：</strong>2 – 2.5 大匙（1 杯配約 1–1.5 大匙；前一天拌好冷藏，隔天會變成好沾的濃稠質地）</li>
+      <li><strong>蒜頭蜂蜜：</strong>1 – 1.5 茶匙（帶出微甜與蒜香層次）</li>
+      <li><strong>新鮮青檸汁：</strong>1.5 – 2 大匙（提亮酸香，平衡奶味）</li>
+      <li><strong>鹽：</strong>約 ½ 茶匙（先加少許，試味後調整）</li>
+      <li><strong>配料／點綴（拌入或灑面）：</strong>切碎青蔥或香菜 2–3 大匙、黑芝麻或辣椒碎少許。</li>
+    </ul>
+
+    <h3 class="sub-title">3. 6 人份自製納豆蓋飯醬汁比例（約 250–300g 納豆）</h3>
+    <p>如果用湯匙舀取自製納豆，建議先挖出大約 15 湯匙到攪拌碗裡，倒入 ⅔ 的調料拌勻試吃；如果覺得不夠吃，再補挖幾匙納豆和剩下的調料即可。</p>
+    <ul>
+      <li><strong>一般醬油（生抽）：</strong>3 – 4 大匙（約 45–60 ml）</li>
+      <li><strong>味醂（Mirin）：</strong>2 大匙（約 30 ml）</li>
+      <li><strong>飲用水：</strong>1 大匙（約 15 ml，稀釋死鹹感，讓醬汁更清爽）</li>
+      <li><strong>鮮味秘密武器（二選一即可，沒有也能省略）：</strong>家裡有柴魚片可抓一小撮捏碎泡進醬汁；沒有柴魚片，加 2–3 滴香油（麻油）或一點點糖（約 ½ 茶匙）提鮮也很對味。</li>
+    </ul>
+
+    <div class="callout">
+      <strong>溫馨提醒：避免同類調味一次下太重：</strong>因為沙拉醬汁和克菲爾沾醬都會用到蒜頭蜂蜜、青檸汁和鹽，建議兩款都先下較少的份量拌勻試味道，再微調酸甜鹹度，這樣兩道菜吃起來會有各自不同的風味層次，不會覺得味道一模一樣。
+    </div>
+  </section>
+
+  <!-- SECTION 3: PREP & SERVING SCHEDULE -->
+  <section id="prep-schedule" class="panel">
+    <h2>三、備料與出餐時間表（6 人份 · 以晚上 7:00 客人抵達為例）</h2>
+    <p>把需要花時間的甜點提前一天處理，聚會當天只需花 30–40 分鐘輕鬆組裝，就能從容招待客人。</p>
+
+    <h3 class="sub-title">一、聚會前一天（提前搞定甜點與醬料）</h3>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th style="width:24%">時間／項目</th>
+          <th style="width:42%">準備內容</th>
+          <th style="width:34%">廚房小提醒</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 煮甜點糖水</strong></td>
+          <td>用 La Gourmet 電子壓力鍋煮好紅豆白木耳桂圓薏米湯（記得多加 200–300ml 水）。</td>
+          <td>放涼後裝保鮮盒冷藏；當天想吃熱的再分碗微波，想吃冰的可直接上桌。</td>
+        </tr>
+        <tr>
+          <td><strong>2. 調鹹味克菲爾醬</strong></td>
+          <td>將克菲爾（Kefir）拌入奇亞籽（1 杯配 1–1.5 大匙）、蒜頭蜂蜜、青檸汁、鹽、蔥花或香菜。</td>
+          <td>攪拌兩次防結塊，加蓋冷藏過夜，隔天會自然變成濃稠好沾的抹醬。</td>
+        </tr>
+        <tr>
+          <td><strong>3. 烤堅果（若有準備）</strong></td>
+          <td>堅果拌少許蒜頭蜂蜜與海鹽烤香，放涼後密封保存。</td>
+          <td>密封好才不會受潮變軟。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-title">二、聚會當天（以晚上 7:00 客人抵達為例）</h3>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th style="width:28%">時段</th>
+          <th style="width:72%">準備內容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="phase-row">
+          <td colspan="2">下午 5:30 – 6:00（客人抵達前 1.5 小時）</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">煮白飯</span></td>
+          <td>洗米放入電鍋／飯鍋煮飯（6 人份約 3–4 杯米），煮好後保持保溫狀態。</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">冰鎮飲品</span></td>
+          <td>確認康普茶（Kombucha）已冰透；準備好一壺熱水或保溫瓶，方便隨時沖泡綠茶（Ocha）。</td>
+        </tr>
+        <tr class="phase-row">
+          <td colspan="2">下午 6:15 – 6:45（客人抵達前 30–45 分鐘）</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">切好所有蔬果配料</span></td>
+          <td>芒果、紫洋蔥、香菜切丁放入大碗（先包保鮮膜放冰箱，酪梨先不要切以免變黑）；小黃瓜切片或切條（一半配克菲爾沾醬，一半可搭納豆）；青蔥切細蔥花（給納豆飯用）。</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">調好沙拉醬汁</span></td>
+          <td>小碗中調好青檸汁、橄欖油、蒜頭蜂蜜、鹽與黑胡椒。</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">備好乾貨與餐具</span></td>
+          <td>將蘇打餅乾、海苔片、海苔香鬆（Furikake）擺盤或分裝好（先蓋好防受潮）。</td>
+        </tr>
+        <tr class="phase-row">
+          <td colspan="2">下午 6:50 – 7:00（客人抵達前 10 分鐘｜最後組裝）</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">完成芒果酪梨沙拉</span></td>
+          <td>切開酪梨拌入芒果碗中，淋上青檸蒜蜜醬汁輕輕拌勻。</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">克菲爾沾醬上桌</span></td>
+          <td>取出冷藏的奇亞籽鹹味克菲爾醬，撒點黑芝麻或辣椒碎點綴，旁邊放蘇打餅乾與小黃瓜條。</td>
+        </tr>
+        <tr>
+          <td><span class="time-pill">炸蝦餅最後擺盤</span></td>
+          <td>最後一刻才把 Keropok Udang（蝦餅）倒進大碗裡（最早開吃、最容易受潮）。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-title">三、聚會進行中：出餐順序建議</h3>
+    <div class="note-box">
+      <h4>第一波：迎賓開胃（7:00 – 7:30）</h4>
+      <ul>
+        <li><strong>飲品：</strong>倒上冰涼的康普茶（可加冰塊與檸檬片）。</li>
+        <li><strong>餐點：</strong>芒果酪梨沙拉 ＋ 鹹味奇亞籽克菲爾沾醬（配蝦餅、餅乾、小黃瓜、堅果）。</li>
+        <li><strong>節奏：</strong>大家邊聊邊吃清爽開胃的冷盤，蝦餅趁脆先吃完。</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <h4>第二波：暖胃主食（7:30 – 8:15）</h4>
+      <ul>
+        <li><strong>飲品：</strong>泡一壺熱騰騰的日式綠茶（Ocha），中和前面發酵食物與大蒜的風味。</li>
+        <li><strong>餐點：</strong>DIY 納豆蓋飯。拿出納豆（連同醬包與黃芥末攪拌 30–50 下至起泡），連同熱白飯、海苔香鬆、蔥花、海苔片一起端上桌，讓客人自己盛飯、鋪納豆、撒海苔香鬆（也可以順手挖幾塊沙拉裡的酪梨一起配）。</li>
+        <li><strong>納豆茶泡飯（Natto Ochazuke · 一飯兩吃）：</strong>建議客人先吃幾口乾的納豆飯（感受海苔香鬆的酥脆與納豆的濃郁），吃到剩一半時再倒入熱綠茶，就能同時體驗兩種截然不同的口感。</li>
+        <li><strong>茶湯與鹹度重點：</strong>綠茶要用滾燙熱水沖泡才能激發納豆與海苔香氣並稀釋黏液；因倒入綠茶會稀釋味道，納豆裡可多加一點點醬油或海苔香鬆（Furikake 含海苔、芝麻與鰹魚／昆布調味料，遇熱會釋放高湯鮮味）。蔥花、烤海苔片絲、白芝麻、芥末，或少許梅干（Umeboshi）／柚子胡椒都很搭。</li>
+        <li><strong>醬汁小步驟：</strong>① 去酒氣（可選，1 分鐘）：味醂、醬油和水微波加熱 20–30 秒（或小火煮滾一下下）再放涼揮發酒精味；② 分次拌入：納豆先空拌打出白泡後，拌入 ⅔ 醬汁與 Wasabi，剩下 ⅓ 醬汁連同小湯匙一起擺上桌。</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <h4>第三波：溫潤收尾（8:30 之後）</h4>
+      <ul>
+        <li><strong>餐點：</strong>紅豆白木耳桂圓薏米湯。</li>
+        <li><strong>操作：</strong>問一下大家想喝熱的還是冰的；要喝熱的就分裝入碗，先攪拌均勻、加蓋用中火微波 1.5–2 分鐘（若太稠加 1–2 匙水）即可輕鬆上桌。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 4: RECIPES A - F -->
+  <section id="recipes-courses" class="panel">
+    <h2>四、各道菜色與製作重點（A – F）</h2>
+
+    <div class="course-grid">
+      <article class="course-card">
+        <h3>A. 芒果酪梨沙拉（Mango Avocado Salad）</h3>
+        <h4>食材（4 人份基準；6 人份請依比例與二節小抄調整）</h4>
+        <ul>
+          <li>熟芒果 2 顆（去皮切丁；6 人份採購建議 3 顆）</li>
+          <li>熟酪梨 2 顆（微硬好塑形，去皮切丁；6 人份採購建議 2–3 顆）</li>
+          <li>紫洋蔥 2–3 大匙（切碎或切薄絲）</li>
+          <li>新鮮香菜 ¼ 杯（切碎）</li>
+          <li>可選脆感／辣度：小黃瓜丁、櫻桃番茄，或墨西哥辣椒／辣椒片</li>
+        </ul>
+        <h4>青檸蒜蜜醬汁</h4>
+        <ul>
+          <li>新鮮青檸汁 2–3 大匙（可加少許青檸皮屑增香）</li>
+          <li>橄欖油或酪梨油 1–2 大匙</li>
+          <li>蜂蜜 1–2 茶匙（可選，平衡酸度）</li>
+          <li>蒜頭蜂蜜：先加 1 茶匙液態蒜頭蜂蜜（若想更濃可加一點點切碎的蒜瓣），試味後再調整</li>
+          <li>鹽、黑胡椒適量</li>
+        </ul>
+        <h4>作法</h4>
+        <ol>
+          <li>在小碗或罐子中將青檸汁、油、蜂蜜、蒜頭蜂蜜、鹽與黑胡椒拌勻。</li>
+          <li>將芒果丁、酪梨丁、紫洋蔥、香菜與可選配料放入大碗。</li>
+          <li>淋上醬汁並用大湯匙或刮刀輕輕翻拌，避免壓爛酪梨。</li>
+          <li>盡快享用口感最佳；若提前備料，酪梨與青檸醬汁建議上桌前再拌入以保持翠綠。</li>
+        </ol>
+      </article>
+
+      <article class="course-card">
+        <h3>B. 奇亞籽鹹味克菲爾沾醬（Savory Kefir Dip）</h3>
+        <h4>調味與奇亞籽用法</h4>
+        <ul>
+          <li>在克菲爾（Kefir）中加入少量蒜頭蜂蜜、青檸汁、切細的青蔥或香菜、少許鹽，以及指天椒（Chili Padi）或是拉差辣醬，做出濃郁酸香的蒜辣風味沾醬。</li>
+          <li><strong>奇亞籽份量：</strong>每 1 杯克菲爾拌入 1 至 1.5 大匙奇亞籽。</li>
+          <li><strong>靜置時間：</strong>放進冰箱冷藏 20–30 分鐘（或隔夜），讓奇亞籽吸飽水分形成好沾的濃稠質地。</li>
+          <li><strong>攪拌兩次：</strong>拌入後第 5 分鐘先攪拌一次，防止奇亞籽結塊沉底。</li>
+        </ul>
+        <h4>搭配食材</h4>
+        <ul>
+          <li>Keropok Udang（蝦餅）</li>
+          <li>蘇打餅乾／水餅（Water crackers / cream crackers）或全穀、雜糧、種子餅乾</li>
+        </ul>
+      </article>
+
+      <article class="course-card">
+        <h3>C. 起司與小食拼盤（Cheese &amp; Snack Platter）</h3>
+        <ul>
+          <li><strong>蔬菜：</strong>日本小黃瓜片、迷你胡蘿蔔、櫻桃番茄或甜椒條。</li>
+          <li><strong>起司（建議挑 1–2 款即可）：</strong>陳年切達起司（Sharp aged cheddar）丁，或綿密的白黴起司（Brie）／菲達起司（Feta）——與芒果、餅乾、蜂蜜都很搭。</li>
+          <li><strong>堅果：</strong>綜合烤堅果（腰果、杏仁等）。</li>
+        </ul>
+      </article>
+
+      <article class="course-card">
+        <h3>D. DIY 納豆蓋飯站（DIY Natto Rice Bowl Station）</h3>
+        <ul>
+          <li>電鍋或飯鍋保持溫熱的日本短粒白米飯。</li>
+          <li>納豆拌入 Wasabi 與醬油攪拌出泡沫。</li>
+          <li>盛一碗熱飯，鋪上調味納豆，再撒上現成海苔香鬆（Furikake）。</li>
+          <li>可用烤海苔片（Roasted nori）包捲納豆享用，或倒入熱綠茶做成納豆茶泡飯。</li>
+        </ul>
+      </article>
+
+      <article class="course-card">
+        <h3>E. 飲品（Drinks）</h3>
+        <ul>
+          <li>康普茶（Kombucha）</li>
+          <li>茶（Tea，如日式綠茶）</li>
+          <li>清酒（Sake）</li>
+        </ul>
+      </article>
+
+      <article class="course-card">
+        <h3>F. 甜點：紅豆白木耳桂圓薏米湯（6 人份 · 總水量約 2 公升）</h3>
+        <h4>6 人份材料比例（約每人 1 碗）</h4>
+        <ul>
+          <li>紅豆：150 克（約 1 量米杯）</li>
+          <li>白木耳（銀耳）：乾品約 15–20 克（約半朵至 1 小朵，泡發後會變很大）</li>
+          <li>薏米（洋薏米或生熟薏米皆可）：80 克（約半量米杯）</li>
+          <li>桂圓乾（龍眼乾）：40–50 克（約 15–20 顆，依甜度喜好調整）</li>
+          <li>紅棗（可選，增香）：5–6 顆（建議去核，較不燥熱）</li>
+          <li>冰糖：40–60 克（建議先放少許，最後試味微調）</li>
+          <li>清水：1,800 – 2,000 毫升（注意不要超過鍋內 MAX 水位線）</li>
+        </ul>
+        <h4>1. 事前準備（10 分鐘）</h4>
+        <ul>
+          <li><strong>白木耳：</strong>冷水泡發約 20–30 分鐘至軟，剪掉底部黃色硬蒂，撕成越小朵越容易出膠。</li>
+          <li><strong>紅豆與薏米：</strong>洗淨瀝乾即可；用壓力鍋不泡水也能煮爛（若先泡水 1–2 小時，高壓時間可縮短 5 分鐘）。</li>
+          <li><strong>桂圓乾：</strong>稍微用清水沖洗灰塵即可，不要泡太久以免甜味流失。</li>
+        </ul>
+        <h4>2. 入鍋加壓（約 20–25 分鐘）</h4>
+        <ol>
+          <li>將紅豆、薏米、撕碎的白木耳、紅棗放入 La Gourmet 壓力鍋，倒入 1,800–2,000 ml 清水（桂圓與冰糖先不放，避免高溫久煮讓桂圓變酸、紅豆不易煮爛）。</li>
+          <li>蓋緊鍋蓋並轉至密封／加壓位置；電子壓力鍋選「豆類 / Beans」或手動高壓 25 分鐘。</li>
+          <li>洩壓開蓋後，改用「開蓋煮 / Sauté」模式加入桂圓乾與冰糖，輕輕攪拌煮 5 分鐘讓桂圓出香、冰糖融化即可。全程約需 55–60 分鐘，可事先煮好冷藏，冰吃或加熱吃皆可。</li>
+        </ol>
+        <h4>3. 微波爐安全加熱技巧</h4>
+        <ul>
+          <li><strong>先攪拌再加熱：</strong>冷藏後紅豆與薏米會沉底，加熱前務必先拌勻，避免底部過熱爆開。</li>
+          <li><strong>分段中火加熱：</strong>裝約 7–8 分滿，中火（約 600W–700W）加熱 1.5 分鐘，取出攪拌後再視溫度加熱 30–60 秒。</li>
+          <li><strong>太稠時加水：</strong>若冷藏後變濃稠，加熱前加 1–2 湯匙飲用水拌勻再微波即可恢復滑順。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer>祝你們 6 人聖誕聚會溫馨愉快！</footer>
+</main>
+
+</body>
+</html>
