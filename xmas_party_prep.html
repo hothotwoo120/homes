@@ -71,7 +71,7 @@
   .hero-subtitle {
     font-size: 1.02rem;
     color: #efe5d8;
-    max-width: 860px;
+    max-width: 900px;
     margin: 0 auto 1.3rem;
   }
 
@@ -240,7 +240,7 @@
     white-space: nowrap;
   }
 
-  /* Callouts & Recipe Cards */
+  /* Callouts & Horizontal Course Rows */
   .note-box {
     background: var(--bg-note);
     border-left: 4px solid var(--holly-green);
@@ -264,32 +264,50 @@
     font-size: 0.95rem;
   }
 
-  .course-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.15rem;
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
     margin-top: 0.75rem;
   }
 
-  .course-card {
-    background: #fffdfb;
+  .course-row {
+    background: var(--bg-note);
     border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    padding: 1.2rem 1.3rem;
+    border-left: 5px solid var(--berry-red);
+    border-radius: 0 12px 12px 0;
+    padding: 1.15rem 1.35rem;
   }
 
-  .course-card h3 {
+  .course-row h3 {
     color: var(--berry-red);
-    font-size: 1.12rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.14rem;
+    margin-bottom: 0.55rem;
     padding-bottom: 0.35rem;
     border-bottom: 1px dashed var(--border-soft);
   }
 
-  .course-card h4 {
+  .course-row h4 {
     color: var(--holly-green);
     font-size: 0.98rem;
     margin: 0.65rem 0 0.3rem;
+  }
+
+  .course-row-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.8rem 1.5rem;
+  }
+
+  .recipe-ref {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-top: 0.55rem;
+  }
+
+  .recipe-ref a {
+    color: var(--holly-green);
+    text-decoration: underline;
   }
 
   footer {
@@ -315,7 +333,7 @@
 <header class="hero">
   <div class="hero-badge">6-Guest Holiday Gathering · 6 人聖誕聚會指南</div>
   <h1>Christmas Party Prep &amp; Menu</h1>
-  <p class="hero-subtitle">A. 芒果酪梨沙拉 · B. 奇亞籽鹹味克菲爾沾醬 · C. 起司與小食拼盤 · D. DIY 納豆蓋飯／茶泡飯 · E. 康普茶／綠茶／清酒 · F. 紅豆白木耳桂圓薏米湯</p>
+  <p class="hero-subtitle">A. 芒果酪梨沙拉 · B. 奇亞籽鹹味克菲爾沾醬 · C. 起司與小食拼盤 · D1. DIY 納豆蓋飯站 · D2. 茶泡飯 Ochazuke（お茶漬け） · E. 康普茶／綠茶／清酒 · F. 紅豆白木耳桂圓薏米湯</p>
   <div class="hero-meta">
     <span>🎄 6 人份菜單</span>
     <span>🛒 已扣除現有庫存（含白米、奇亞籽）</span>
@@ -335,7 +353,7 @@
   <!-- SECTION 1: SHOPPING & INVENTORY -->
   <section id="shopping-list" class="panel">
     <h2>一、6 人份最終採購與檢查清單</h2>
-    <p>採買清單 : 1, 2 and 3. 方便直接對照採購與確認庫存。</p>
+    <p>這份清單已扣掉你手邊現有的食材（自製納豆、克菲爾、蒜頭蜂蜜、味醂、康普茶、白米、奇亞籽），並將「蝦餅、海苔香鬆」及茶泡飯配料列入採買清單，方便直接對照採購與確認庫存。</p>
 
     <div class="checklist-grid">
       <div class="check-box">
@@ -345,7 +363,7 @@
         <label><input type="checkbox"> 紫洋蔥（Red Onion）：1 小顆（沙拉用）</label>
         <label><input type="checkbox"> 新鮮香菜（Cilantro）：1 小把（沙拉與克菲爾醬共用）</label>
         <label><input type="checkbox"> 小黃瓜（日本青瓜）：2–3 條（一半切條配沾醬，一半切丁或配納豆）</label>
-        <label><input type="checkbox"> 青蔥：1 小把（切蔥花，給克菲爾醬和納豆茶泡飯用）</label>
+        <label><input type="checkbox"> 青蔥（或日式鴨兒芹 Mitsuba）：1 小把（切蔥花，給克菲爾醬、納豆蓋飯與茶泡飯用）</label>
         <label><input type="checkbox"> 青檸（Lime）：3–4 顆（榨汁調沙拉醬與克菲爾醬，也可切幾片泡康普茶）</label>
         <label><input type="checkbox"> 辣椒／指天椒（Chili Padi，可選）：1–2 根（喜歡微辣的話，加在沙拉或克菲爾醬裡很提味）</label>
       </div>
@@ -353,9 +371,11 @@
       <div class="check-box">
         <h4>2. 乾貨、餅乾與配料類（需採買）</h4>
         <label><input type="checkbox"> Keropok Udang（蝦餅）：1 包（買現成脆的或聚會前炸好，配鹹味克菲爾沾醬）</label>
-        <label><input type="checkbox"> 現成海苔香鬆（Furikake）：1 罐／包（納豆蓋飯與茶泡飯提鮮用）</label>
+        <label><input type="checkbox"> 現成海苔香鬆（Furikake）：1 罐／包（納豆蓋飯撒料用）</label>
         <label><input type="checkbox"> 蘇打餅乾／水餅（Water Crackers / Cream Crackers）：1 盒（配鹹味克菲爾沾醬）</label>
-        <label><input type="checkbox"> 烤海苔片（Roasted Nori）：1 小包（手捲納豆或剪絲撒茶泡飯）</label>
+        <label><input type="checkbox"> 烤海苔片／海苔絲（Roasted Nori / Kizami Nori）：1 小包（手捲納豆或撒在茶泡飯上）</label>
+        <label><input type="checkbox"> 米果／玄米粒（Bubu Arare 或碎日式米果，茶泡飯用，可選）：1 小包（增加茶泡飯脆口香氣）</label>
+        <label><input type="checkbox"> 茶泡飯主配料（可選，依喜好挑 1–2 樣）：梅干（Umeboshi）、鹽昆布（Shio Kombu）或柴魚高湯包（Dashi packet）</label>
         <label><input type="checkbox"> 綜合堅果（腰果、杏仁等，可選）：1 小包（拌蒜頭蜂蜜烤香當下酒小食）</label>
       </div>
 
@@ -371,21 +391,21 @@
 
       <div class="check-box">
         <h4>4. 飲品與調味料檢查（確認家裡庫存足夠）</h4>
-        <label><input type="checkbox"> 日式綠茶（茶葉或茶包）：足夠沖泡 1–2 大壺（當飲料兼茶泡飯湯底）</label>
-        <label><input type="checkbox"> 一般醬油（生抽）：至少 4 大匙（調納豆醬汁用）</label>
-        <label><input type="checkbox"> Wasabi（山葵醬）：1 條（替代黃芥末配納豆）</label>
+        <label><input type="checkbox"> 日式綠茶（玄米茶 Genmaicha、煎茶 Sencha 或焙茶 Hojicha）：足夠沖泡 1–2 大壺（當飲料兼茶泡飯湯底）</label>
+        <label><input type="checkbox"> 一般醬油（生抽）：至少 4 大匙（調納豆醬汁與茶泡飯高湯用）</label>
+        <label><input type="checkbox"> Wasabi（山葵醬）：1 條（納豆蓋飯與茶泡飯共用）</label>
         <label><input type="checkbox"> 橄欖油（或酪梨油）：2–3 大匙（調芒果酪梨沙拉醬）</label>
-        <label><input type="checkbox"> 基本調味：鹽、黑胡椒、黑／白芝麻（點綴克菲爾醬與納豆飯）</label>
+        <label><input type="checkbox"> 基本調味：鹽、黑胡椒、焙煎白芝麻／黑芝麻（點綴克菲爾醬、納豆飯與茶泡飯）</label>
       </div>
 
       <div class="check-box">
         <h4>5. 手邊已備妥的靈魂食材（記得檢查份量）</h4>
-        <label><input type="checkbox"> 白米（日本珍珠米或一般香米）：3–4 量米杯（煮 6 人份白飯）</label>
+        <label><input type="checkbox"> 白米（日本珍珠米或一般香米）：3–4 量米杯（煮 6 人份白飯，供納豆蓋飯與茶泡飯兩站共用）</label>
         <label><input type="checkbox"> 奇亞籽（Chia Seeds）：約 2–3 大匙（用來濃稠化克菲爾沾醬）</label>
         <label><input type="checkbox"> 自製納豆：250–300 克（約 15–18 大匙）</label>
         <label><input type="checkbox"> 克菲爾（Kefir）：約 1.5–2 杯（250ml 量杯）</label>
         <label><input type="checkbox"> 蒜頭蜂蜜（Garlic Honey）：1 罐（沙拉醬＋克菲爾醬＋烤堅果共用）</label>
-        <label><input type="checkbox"> 味醂（Mirin）：至少 2 大匙</label>
+        <label><input type="checkbox"> 味醂（Mirin）：至少 2–3 大匙（納豆醬汁＋茶泡飯高湯共用）</label>
         <label><input type="checkbox"> 康普茶（Kombucha）：6 人份（提前放冰箱冰透）</label>
       </div>
     </div>
@@ -477,26 +497,26 @@
         </tr>
         <tr>
           <td><span class="time-pill">煮白飯</span></td>
-          <td>洗米放入電鍋／飯鍋煮飯（6 人份約 3–4 杯米），煮好後保持保溫狀態。</td>
+          <td>洗米放入電鍋／飯鍋煮飯（6 人份約 3–4 杯米），煮好後保持保溫狀態，同時供應納豆蓋飯與茶泡飯兩站。</td>
         </tr>
         <tr>
-          <td><span class="time-pill">冰鎮飲品</span></td>
-          <td>確認康普茶（Kombucha）已冰透；準備好一壺熱水或保溫瓶，方便隨時沖泡綠茶（Ocha）。</td>
+          <td><span class="time-pill">冰鎮飲品與茶水</span></td>
+          <td>確認康普茶（Kombucha）已冰透；準備好一壺熱水或保溫瓶，方便隨時沖泡綠茶（Ocha）與茶泡飯茶湯。</td>
         </tr>
         <tr class="phase-row">
           <td colspan="2">下午 6:15 – 6:45（客人抵達前 30–45 分鐘）</td>
         </tr>
         <tr>
           <td><span class="time-pill">切好所有蔬果配料</span></td>
-          <td>芒果、紫洋蔥、香菜切丁放入大碗（先包保鮮膜放冰箱，酪梨先不要切以免變黑）；小黃瓜切片或切條（一半配克菲爾沾醬，一半可搭納豆）；青蔥切細蔥花（給納豆飯用）。</td>
+          <td>芒果、紫洋蔥、香菜切丁放入大碗（先包保鮮膜放冰箱，酪梨先不要切以免變黑）；小黃瓜切片或切條（一半配克菲爾沾醬，一半可搭納豆或茶泡飯小菜）；青蔥切細蔥花（給納豆飯與茶泡飯用）。</td>
         </tr>
         <tr>
           <td><span class="time-pill">調好沙拉醬汁</span></td>
           <td>小碗中調好青檸汁、橄欖油、蒜頭蜂蜜、鹽與黑胡椒。</td>
         </tr>
         <tr>
-          <td><span class="time-pill">備好乾貨與餐具</span></td>
-          <td>將蘇打餅乾、海苔片、海苔香鬆（Furikake）擺盤或分裝好（先蓋好防受潮）。</td>
+          <td><span class="time-pill">備好乾貨與茶泡飯配料</span></td>
+          <td>將蘇打餅乾、海苔片／海苔絲、海苔香鬆（Furikake）、白芝麻、碎米果（Arare）與茶泡飯配料分裝擺好（先蓋好防受潮）。</td>
         </tr>
         <tr class="phase-row">
           <td colspan="2">下午 6:50 – 7:00（客人抵達前 10 分鐘｜最後組裝）</td>
@@ -527,13 +547,12 @@
     </div>
 
     <div class="note-box">
-      <h4>第二波：暖胃主食（7:30 – 8:15）</h4>
+      <h4>第二波：雙飯主食站（7:30 – 8:15）</h4>
       <ul>
-        <li><strong>飲品：</strong>泡一壺熱騰騰的日式綠茶（Ocha），中和前面發酵食物與大蒜的風味。</li>
-        <li><strong>餐點：</strong>DIY 納豆蓋飯。拿出納豆（連同醬包與黃芥末攪拌 30–50 下至起泡），連同熱白飯、海苔香鬆、蔥花、海苔片一起端上桌，讓客人自己盛飯、鋪納豆、撒海苔香鬆（也可以順手挖幾塊沙拉裡的酪梨一起配）。</li>
-        <li><strong>納豆茶泡飯（Natto Ochazuke · 一飯兩吃）：</strong>建議客人先吃幾口乾的納豆飯（感受海苔香鬆的酥脆與納豆的濃郁），吃到剩一半時再倒入熱綠茶，就能同時體驗兩種截然不同的口感。</li>
-        <li><strong>茶湯與鹹度重點：</strong>綠茶要用滾燙熱水沖泡才能激發納豆與海苔香氣並稀釋黏液；因倒入綠茶會稀釋味道，納豆裡可多加一點點醬油或海苔香鬆（Furikake 含海苔、芝麻與鰹魚／昆布調味料，遇熱會釋放高湯鮮味）。蔥花、烤海苔片絲、白芝麻、芥末，或少許梅干（Umeboshi）／柚子胡椒都很搭。</li>
-        <li><strong>醬汁小步驟：</strong>① 去酒氣（可選，1 分鐘）：味醂、醬油和水微波加熱 20–30 秒（或小火煮滾一下下）再放涼揮發酒精味；② 分次拌入：納豆先空拌打出白泡後，拌入 ⅔ 醬汁與 Wasabi，剩下 ⅓ 醬汁連同小湯匙一起擺上桌。</li>
+        <li><strong>飲品：</strong>泡一壺熱騰騰的日式綠茶（Ocha），中和前面發酵食物與大蒜的風味，同時作為茶泡飯的現沖熱茶湯。</li>
+        <li><strong>主食 1｜DIY 納豆蓋飯站：</strong>拿出自製納豆（空拌打出白泡後拌入醬汁與 Wasabi），連同熱白飯、海苔香鬆（Furikake）、蔥花、烤海苔片一起端上桌，讓客人自己盛飯、鋪納豆、撒海苔香鬆或包海苔捲享用。</li>
+        <li><strong>主食 2｜日式茶泡飯站（Ochazuke お茶漬け）：</strong>另外擺出茶泡飯配料盤（海苔絲、焙煎白芝麻、碎米果／玄米粒、蔥花、Wasabi、少許醬油，以及梅干或鹽昆布等配料），讓客人盛一碗白飯、放上喜歡的小料，再沖入熱綠茶（或調味柴魚高湯）至飯的一半高度即可暖胃享用。</li>
+        <li><strong>納豆醬汁小步驟：</strong>① 去酒氣（可選，1 分鐘）：味醂、醬油和水微波加熱 20–30 秒（或小火煮滾一下下）再放涼揮發酒精味；② 分次拌入：納豆先空拌打出白泡後，拌入 ⅔ 醬汁與 Wasabi，剩下 ⅓ 醬汁連同小湯匙一起擺上桌。</li>
       </ul>
     </div>
 
@@ -546,55 +565,67 @@
     </div>
   </section>
 
-  <!-- SECTION 4: RECIPES A - F -->
+  <!-- SECTION 4: RECIPES A - F (HORIZONTAL, ONE ROW PER DISH) -->
   <section id="recipes-courses" class="panel">
     <h2>四、各道菜色與製作重點（A – F）</h2>
 
-    <div class="course-grid">
-      <article class="course-card">
+    <div class="course-list">
+      <article class="course-row">
         <h3>A. 芒果酪梨沙拉（Mango Avocado Salad）</h3>
-        <h4>食材（4 人份基準；6 人份請依比例與二節小抄調整）</h4>
-        <ul>
-          <li>熟芒果 2 顆（去皮切丁；6 人份採購建議 3 顆）</li>
-          <li>熟酪梨 2 顆（微硬好塑形，去皮切丁；6 人份採購建議 2–3 顆）</li>
-          <li>紫洋蔥 2–3 大匙（切碎或切薄絲）</li>
-          <li>新鮮香菜 ¼ 杯（切碎）</li>
-          <li>可選脆感／辣度：小黃瓜丁、櫻桃番茄，或墨西哥辣椒／辣椒片</li>
-        </ul>
-        <h4>青檸蒜蜜醬汁</h4>
-        <ul>
-          <li>新鮮青檸汁 2–3 大匙（可加少許青檸皮屑增香）</li>
-          <li>橄欖油或酪梨油 1–2 大匙</li>
-          <li>蜂蜜 1–2 茶匙（可選，平衡酸度）</li>
-          <li>蒜頭蜂蜜：先加 1 茶匙液態蒜頭蜂蜜（若想更濃可加一點點切碎的蒜瓣），試味後再調整</li>
-          <li>鹽、黑胡椒適量</li>
-        </ul>
-        <h4>作法</h4>
-        <ol>
-          <li>在小碗或罐子中將青檸汁、油、蜂蜜、蒜頭蜂蜜、鹽與黑胡椒拌勻。</li>
-          <li>將芒果丁、酪梨丁、紫洋蔥、香菜與可選配料放入大碗。</li>
-          <li>淋上醬汁並用大湯匙或刮刀輕輕翻拌，避免壓爛酪梨。</li>
-          <li>盡快享用口感最佳；若提前備料，酪梨與青檸醬汁建議上桌前再拌入以保持翠綠。</li>
-        </ol>
+        <div class="course-row-cols">
+          <div>
+            <h4>食材（4 人份基準；6 人份請依比例與二節小抄調整）</h4>
+            <ul>
+              <li>熟芒果 2 顆（去皮切丁；6 人份採購建議 3 顆）</li>
+              <li>熟酪梨 2 顆（微硬好塑形，去皮切丁；6 人份採購建議 2–3 顆）</li>
+              <li>紫洋蔥 2–3 大匙（切碎或切薄絲）</li>
+              <li>新鮮香菜 ¼ 杯（切碎）</li>
+              <li>可選脆感／辣度：小黃瓜丁、櫻桃番茄，或墨西哥辣椒／辣椒片</li>
+            </ul>
+            <h4>青檸蒜蜜醬汁</h4>
+            <ul>
+              <li>新鮮青檸汁 2–3 大匙（可加少許青檸皮屑增香）</li>
+              <li>橄欖油或酪梨油 1–2 大匙</li>
+              <li>蜂蜜 1–2 茶匙（可選，平衡酸度）</li>
+              <li>蒜頭蜂蜜：先加 1 茶匙液態蒜頭蜂蜜（若想更濃可加一點點切碎的蒜瓣），試味後再調整</li>
+              <li>鹽、黑胡椒適量</li>
+            </ul>
+          </div>
+          <div>
+            <h4>作法</h4>
+            <ol>
+              <li>在小碗或罐子中將青檸汁、油、蜂蜜、蒜頭蜂蜜、鹽與黑胡椒拌勻。</li>
+              <li>將芒果丁、酪梨丁、紫洋蔥、香菜與可選配料放入大碗。</li>
+              <li>淋上醬汁並用大湯匙或刮刀輕輕翻拌，避免壓爛酪梨。</li>
+              <li>盡快享用口感最佳；若提前備料，酪梨與青檸醬汁建議上桌前再拌入以保持翠綠。</li>
+            </ol>
+          </div>
+        </div>
       </article>
 
-      <article class="course-card">
+      <article class="course-row">
         <h3>B. 奇亞籽鹹味克菲爾沾醬（Savory Kefir Dip）</h3>
-        <h4>調味與奇亞籽用法</h4>
-        <ul>
-          <li>在克菲爾（Kefir）中加入少量蒜頭蜂蜜、青檸汁、切細的青蔥或香菜、少許鹽，以及指天椒（Chili Padi）或是拉差辣醬，做出濃郁酸香的蒜辣風味沾醬。</li>
-          <li><strong>奇亞籽份量：</strong>每 1 杯克菲爾拌入 1 至 1.5 大匙奇亞籽。</li>
-          <li><strong>靜置時間：</strong>放進冰箱冷藏 20–30 分鐘（或隔夜），讓奇亞籽吸飽水分形成好沾的濃稠質地。</li>
-          <li><strong>攪拌兩次：</strong>拌入後第 5 分鐘先攪拌一次，防止奇亞籽結塊沉底。</li>
-        </ul>
-        <h4>搭配食材</h4>
-        <ul>
-          <li>Keropok Udang（蝦餅）</li>
-          <li>蘇打餅乾／水餅（Water crackers / cream crackers）或全穀、雜糧、種子餅乾</li>
-        </ul>
+        <div class="course-row-cols">
+          <div>
+            <h4>調味與奇亞籽用法</h4>
+            <ul>
+              <li>在克菲爾（Kefir）中加入少量蒜頭蜂蜜、青檸汁、切細的青蔥或香菜、少許鹽，以及指天椒（Chili Padi）或是拉差辣醬，做出濃郁酸香的蒜辣風味沾醬。</li>
+              <li><strong>奇亞籽份量：</strong>每 1 杯克菲爾拌入 1 至 1.5 大匙奇亞籽。</li>
+              <li><strong>靜置時間：</strong>放進冰箱冷藏 20–30 分鐘（或隔夜），讓奇亞籽吸飽水分形成好沾的濃稠質地。</li>
+              <li><strong>攪拌兩次：</strong>拌入後第 5 分鐘先攪拌一次，防止奇亞籽結塊沉底。</li>
+            </ul>
+          </div>
+          <div>
+            <h4>搭配食材</h4>
+            <ul>
+              <li>Keropok Udang（蝦餅）</li>
+              <li>蘇打餅乾／水餅（Water crackers / cream crackers）或全穀、雜糧、種子餅乾</li>
+            </ul>
+          </div>
+        </div>
       </article>
 
-      <article class="course-card">
+      <article class="course-row">
         <h3>C. 起司與小食拼盤（Cheese &amp; Snack Platter）</h3>
         <ul>
           <li><strong>蔬菜：</strong>日本小黃瓜片、迷你胡蘿蔔、櫻桃番茄或甜椒條。</li>
@@ -603,17 +634,51 @@
         </ul>
       </article>
 
-      <article class="course-card">
-        <h3>D. DIY 納豆蓋飯站（DIY Natto Rice Bowl Station）</h3>
+      <article class="course-row">
+        <h3>D1. DIY 納豆蓋飯站（DIY Natto Rice Bowl Station）</h3>
         <ul>
           <li>電鍋或飯鍋保持溫熱的日本短粒白米飯。</li>
-          <li>納豆拌入 Wasabi 與醬油攪拌出泡沫。</li>
-          <li>盛一碗熱飯，鋪上調味納豆，再撒上現成海苔香鬆（Furikake）。</li>
-          <li>可用烤海苔片（Roasted nori）包捲納豆享用，或倒入熱綠茶做成納豆茶泡飯。</li>
+          <li>自製納豆先空拌打出白泡，再拌入 Wasabi 與醬油／味醂醬汁。</li>
+          <li>盛一碗熱飯，鋪上調味納豆，撒上現成海苔香鬆（Furikake）與蔥花（也可搭配幾塊酪梨）。</li>
+          <li>可用烤海苔片（Roasted nori）包捲納豆與白飯一口享用。</li>
         </ul>
       </article>
 
-      <article class="course-card">
+      <article class="course-row">
+        <h3>D2. 茶泡飯 Ochazuke（お茶漬け · Just One Cookbook 作法）</h3>
+        <div class="course-row-cols">
+          <div>
+            <h4>單人份基礎食材（6 人份請依人數等比例放大備料）</h4>
+            <ul>
+              <li><strong>主食：</strong>熟日本短粒白米飯 1 碗（約 1 量米杯）</li>
+              <li><strong>經典配料（依喜好自由搭配）：</strong>梅干（Umeboshi）、鹽昆布（Shio Kombu）、玄米粒／小脆米果 Bubu Arare 1 茶匙（或壓碎的日式米果）、海苔絲（Kizami Nori）1 茶匙、焙煎白芝麻 ¼ 茶匙、日式鴨兒芹（Mitsuba）2 小枝或蔥花 ⅛ 根、Wasabi 山葵醬適量（可選），旁可佐日式醃小黃瓜等漬物。</li>
+              <li><strong>湯底二選一（綠茶版 ／ 高湯版）：</strong>
+                <ul>
+                  <li><em>綠茶版：</em>日式綠茶葉 2 茶匙（推薦玄米茶 Genmaicha，煎茶 Sencha、焙茶 Hojicha 或麥茶 Mugicha 皆可）＋熱水 1 杯（約 240 ml）＋醬油 ½ 茶匙（提味用，可選）。</li>
+                  <li><em>高湯版（Dashi）：</em>日式高湯（Awase Dashi、高湯包或素高湯）1 杯＋味醂 1 茶匙＋醬油 1 茶匙＋鹽少許（約 ⅛ 茶匙）。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4>作法</h4>
+            <ol>
+              <li><strong>準備配料：</strong>準備好梅干、鹽昆布、海苔絲、白芝麻與蔥花；沒有小脆米果（Bubu Arare）的話，可將日式米果裝袋壓成小碎粒備用。</li>
+              <li><strong>沖泡綠茶或煮高湯：</strong>
+                <ul>
+                  <li><em>綠茶版：</em>茶壺放入綠茶葉，依茶葉建議水溫沖入熱水，浸泡 1–2 分鐘備用。</li>
+                  <li><em>高湯版：</em>小鍋中加入高湯、味醂、醬油與鹽煮滾備用。</li>
+                </ul>
+              </li>
+              <li><strong>組裝茶泡飯：</strong>碗中盛入熱白飯，放上梅干或鹽昆布等喜愛配料，撒上脆米果碎、海苔絲與焙煎白芝麻。</li>
+              <li><strong>沖湯享用：</strong>上桌要吃時，沿碗邊倒入熱綠茶（或熱高湯）至<strong>淹過白飯一半高度</strong>，最後點上蔥花／鴨兒芹與一小撮 Wasabi（綠茶版可依口味滴入 ½ 茶匙醬油）即可趁熱享用。</li>
+            </ol>
+            <p class="recipe-ref">參考食譜：<a href="https://www.justonecookbook.com/ochazuke/" target="_blank" rel="noopener noreferrer">Just One Cookbook – Ochazuke (Green Tea Over Rice) お茶漬け</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-row">
         <h3>E. 飲品（Drinks）</h3>
         <ul>
           <li>康普茶（Kombucha）</li>
@@ -622,36 +687,42 @@
         </ul>
       </article>
 
-      <article class="course-card">
+      <article class="course-row">
         <h3>F. 甜點：紅豆白木耳桂圓薏米湯（6 人份 · 總水量約 2 公升）</h3>
-        <h4>6 人份材料比例（約每人 1 碗）</h4>
-        <ul>
-          <li>紅豆：150 克（約 1 量米杯）</li>
-          <li>白木耳（銀耳）：乾品約 15–20 克（約半朵至 1 小朵，泡發後會變很大）</li>
-          <li>薏米（洋薏米或生熟薏米皆可）：80 克（約半量米杯）</li>
-          <li>桂圓乾（龍眼乾）：40–50 克（約 15–20 顆，依甜度喜好調整）</li>
-          <li>紅棗（可選，增香）：5–6 顆（建議去核，較不燥熱）</li>
-          <li>冰糖：40–60 克（建議先放少許，最後試味微調）</li>
-          <li>清水：1,800 – 2,000 毫升（注意不要超過鍋內 MAX 水位線）</li>
-        </ul>
-        <h4>1. 事前準備（10 分鐘）</h4>
-        <ul>
-          <li><strong>白木耳：</strong>冷水泡發約 20–30 分鐘至軟，剪掉底部黃色硬蒂，撕成越小朵越容易出膠。</li>
-          <li><strong>紅豆與薏米：</strong>洗淨瀝乾即可；用壓力鍋不泡水也能煮爛（若先泡水 1–2 小時，高壓時間可縮短 5 分鐘）。</li>
-          <li><strong>桂圓乾：</strong>稍微用清水沖洗灰塵即可，不要泡太久以免甜味流失。</li>
-        </ul>
-        <h4>2. 入鍋加壓（約 20–25 分鐘）</h4>
-        <ol>
-          <li>將紅豆、薏米、撕碎的白木耳、紅棗放入 La Gourmet 壓力鍋，倒入 1,800–2,000 ml 清水（桂圓與冰糖先不放，避免高溫久煮讓桂圓變酸、紅豆不易煮爛）。</li>
-          <li>蓋緊鍋蓋並轉至密封／加壓位置；電子壓力鍋選「豆類 / Beans」或手動高壓 25 分鐘。</li>
-          <li>洩壓開蓋後，改用「開蓋煮 / Sauté」模式加入桂圓乾與冰糖，輕輕攪拌煮 5 分鐘讓桂圓出香、冰糖融化即可。全程約需 55–60 分鐘，可事先煮好冷藏，冰吃或加熱吃皆可。</li>
-        </ol>
-        <h4>3. 微波爐安全加熱技巧</h4>
-        <ul>
-          <li><strong>先攪拌再加熱：</strong>冷藏後紅豆與薏米會沉底，加熱前務必先拌勻，避免底部過熱爆開。</li>
-          <li><strong>分段中火加熱：</strong>裝約 7–8 分滿，中火（約 600W–700W）加熱 1.5 分鐘，取出攪拌後再視溫度加熱 30–60 秒。</li>
-          <li><strong>太稠時加水：</strong>若冷藏後變濃稠，加熱前加 1–2 湯匙飲用水拌勻再微波即可恢復滑順。</li>
-        </ul>
+        <div class="course-row-cols">
+          <div>
+            <h4>6 人份材料比例（約每人 1 碗）</h4>
+            <ul>
+              <li>紅豆：150 克（約 1 量米杯）</li>
+              <li>白木耳（銀耳）：乾品約 15–20 克（約半朵至 1 小朵，泡發後會變很大）</li>
+              <li>薏米（洋薏米或生熟薏米皆可）：80 克（約半量米杯）</li>
+              <li>桂圓乾（龍眼乾）：40–50 克（約 15–20 顆，依甜度喜好調整）</li>
+              <li>紅棗（可選，增香）：5–6 顆（建議去核，較不燥熱）</li>
+              <li>冰糖：40–60 克（建議先放少許，最後試味微調）</li>
+              <li>清水：1,800 – 2,000 毫升（注意不要超過鍋內 MAX 水位線）</li>
+            </ul>
+            <h4>1. 事前準備（10 分鐘）</h4>
+            <ul>
+              <li><strong>白木耳：</strong>冷水泡發約 20–30 分鐘至軟，剪掉底部黃色硬蒂，撕成越小朵越容易出膠。</li>
+              <li><strong>紅豆與薏米：</strong>洗淨瀝乾即可；用壓力鍋不泡水也能煮爛（若先泡水 1–2 小時，高壓時間可縮短 5 分鐘）。</li>
+              <li><strong>桂圓乾：</strong>稍微用清水沖洗灰塵即可，不要泡太久以免甜味流失。</li>
+            </ul>
+          </div>
+          <div>
+            <h4>2. 入鍋加壓（約 20–25 分鐘）</h4>
+            <ol>
+              <li>將紅豆、薏米、撕碎的白木耳、紅棗放入 La Gourmet 壓力鍋，倒入 1,800–2,000 ml 清水（桂圓與冰糖先不放，避免高溫久煮讓桂圓變酸、紅豆不易煮爛）。</li>
+              <li>蓋緊鍋蓋並轉至密封／加壓位置；電子壓力鍋選「豆類 / Beans」或手動高壓 25 分鐘。</li>
+              <li>洩壓開蓋後，改用「開蓋煮 / Sauté」模式加入桂圓乾與冰糖，輕輕攪拌煮 5 分鐘讓桂圓出香、冰糖融化即可。全程約需 55–60 分鐘，可事先煮好冷藏，冰吃或加熱吃皆可。</li>
+            </ol>
+            <h4>3. 微波爐安全加熱技巧</h4>
+            <ul>
+              <li><strong>先攪拌再加熱：</strong>冷藏後紅豆與薏米會沉底，加熱前務必先拌勻，避免底部過熱爆開。</li>
+              <li><strong>分段中火加熱：</strong>裝約 7–8 分滿，中火（約 600W–700W）加熱 1.5 分鐘，取出攪拌後再視溫度加熱 30–60 秒。</li>
+              <li><strong>太稠時加水：</strong>若冷藏後變濃稠，加熱前加 1–2 湯匙飲用水拌勻再微波即可恢復滑順。</li>
+            </ul>
+          </div>
+        </div>
       </article>
     </div>
   </section>
