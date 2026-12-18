@@ -466,21 +466,23 @@ BK: Black finish.<br>
   <section id="register" class="topic-section">
     <div class="left-page">
       <h2>2. Add a Door Lock to Tuya app</h2>
-      <p>適用於 換電池後，BLE 連不上 的狀況</p>
+      <p>Same sequence for battery change (換電池). BLE is disconnected when batteries are removed, the Smart Lock needs 
+        to be re-scaned/re-discovered.
+      </p>
       <ol class="step-list">
         <li>Download <strong>Tuya</strong> from the App Store.</li>
         <li>Open the app and click <strong>“Add device”</strong>. (換電池的狀況, ignore the original ICON)</li>
         <li>Select <strong>“Camera &amp; Lock” → “Lock”</strong> to start scan and discover.</li>
         <li>
           a. Activate BLE by entering:<br>
-          <span class="sequence">Input button (2 beeps) → 0 → # → 2 → <font color=red>2</font> → *</span><br>
+          <span class="sequence">Input button (2 beeps) → 0 → # (1 beep) → 2 → <font color=red>2</font> → * (Diriring sound)</span><br>
           <span class="sound sound-on">Diriring = activating BLE</span> (好像是三個連續短促聲)<br>
           <br>
           b. Set the door lock to BLE standby mode by entering:<br>
-          <span class="sequence">Input button (2 beeps) → 0 → # → 2 → <font color=darkgreen>3</font> → *</span><br>
+          <span class="sequence">Input button (2 beeps) → 0 → # (1 beep) → 2 → <font color=darkgreen>3</font> → *</span><br>
           <br> 
           c. If Tuya App does not discover the lock, BLE might not be activated, do it again:
-          <br><span class="sequence">Input button (2 beeps) → 0 → # → 2 → <font color=red>2</font> → *</span>
+          <br><span class="sequence">Input button (2 beeps) → 0 → # (1 beep) → 2 → <font color=red>2</font> → *</span>
 
         </li>
         <li>When Tuya App discovers the Door Lock, click the icon.</li>
@@ -490,20 +492,21 @@ BK: Black finish.<br>
     <div class="right-page">
       <h2>3. Activate / Deactivate BLE</h2>
       <p>Use the following keypad sequence to switch the BLE function on or off:</p>
-      <div class="sequence">Input button → 0 → # → 2 → 2 → *</div>
+      <div class="sequence">Input button → 0 → # → 2 → 2 → * (<span class="sound sound-on">Diriring</span>)</div>
+      <div class="sequence">Input button → 0 → # → 2 → 2 → * (<span class="sound sound-off">Beep</span>)</div>
       <p>The sound produced by the lock tells you which state has been selected.</p>
       <table class="styled-table">
         <thead><tr><th>Sound</th><th>Meaning</th><th>BLE state</th></tr></thead>
         <tbody>
           <tr>
-            <td><span class="sound sound-off">Beep</span> (好像是一個 嗶 聲)</td>
-            <td>Deactivating BLE</td>
-            <td><strong>OFF</strong></td>
-          </tr>
-          <tr>
+            <tr>
             <td><span class="sound sound-on">Diriring</span> (好像是三個連續短促聲)</td>
             <td>Activating BLE</td>
             <td><strong>ON</strong></td>
+          </tr>
+          <td><span class="sound sound-off">Beep</span> (一個 嗶 聲)</td>
+            <td>Deactivating BLE</td>
+            <td><strong>OFF</strong></td>
           </tr>
         </tbody>
       </table>
@@ -550,7 +553,7 @@ BK: Black finish.<br>
         <div class="diag-step">
           <svg><use href="#icon-input"/></svg>
           <span class="diag-label">Input button</span>
-          <span class="diag-sub">(1 short beeps)</span>
+          <span class="diag-sub">(2 short beeps)</span>
         </div>
         <span class="diag-dots">•••</span>
         <div class="diag-step">
@@ -569,8 +572,8 @@ BK: Black finish.<br>
         </div>
         
       </div>
-      <strong>Use in Administrator mode / 進入管理員模式:</strong>
-  <p>In Administrator Mode, it always make <strong>two short beep sound</strong> whenever "Input button" is pressed.<br>
+      <strong>Administrator mode / 管理員模式:</strong>
+  <p>In Administrator Mode, it always make <strong>two short beep sound</strong>  whenever "Input button" is pressed. For <font color="blue"><strong>PDH</strong></font>: when the <strong>Input button</strong> is pressed, it always beeps twice and enters Administrator mode<br>
   Administrator PW [A/PW] can be used to unlock the door like the same way of User password [U/PW]</p>
     </div>
     <div class="right-page">
@@ -700,7 +703,7 @@ BK: Black finish.<br>
         <div class="diag-step">
           <svg><use href="#icon-input"/></svg>
           <span class="diag-label">Input button</span>
-          <span class="diag-sub">(beep)</span>
+          <span class="diag-sub">(2 beeps)</span>
         </div>
         <span class="diag-dots">•••</span>
         <div class="diag-group">
@@ -865,7 +868,7 @@ BK: Black finish.<br>
         <div class="diag-step">
           <svg><use href="#icon-input"/></svg>
           <span class="diag-label">Input button</span>
-          <span class="diag-sub">(beep)</span>
+          <span class="diag-sub">(2 beeps)</span>
         </div>
         <span class="diag-dots">•••</span>
         <div class="diag-group">
@@ -904,15 +907,15 @@ BK: Black finish.<br>
       <table class="styled-table">
         <thead><tr><th>Function</th><th>Keypad / Action Sequence</th></tr></thead>
         <tbody>
-          <tr><td class="term">進入管理員模式</td><td>Input button (1 short beeps) → 0, # → A/PW → *</td></tr>
+          <tr><td class="term">進入管理員模式</td><td>Input button (2 short beeps) → 0, # → A/PW → *</td></tr>
           <tr><td class="term">Change Admin Password</td><td>Input button (2 short beeps) → [A/PW → *] → anew A/PW → *</td></tr>
           <tr><td class="term">Single User Password </td><td>Input button (2 beeps) → [A/PW → *] → password → *<br>(3~19 digits)</td></tr>
           <tr><td class="term">Multiple User Passwords </td><td>Input button (2 beeps) → [A/PW → *] → PW1 &amp; # → PW2 &amp; # … (* to exit)<br>(up to 10)</td></tr>
-          <tr><td class="term">Delete All User Passwords</td><td>Input button (beep) → [A/PW → *] → 0 → 2 → *</td></tr>
+          <tr><td class="term">Delete All User Passwords</td><td>Input button (2 beeps) → [A/PW → *] → 0 → 2 → *</td></tr>
           <tr><td class="term">Register Cards (up to 60)</td><td>Input button (2 short beeps) → [A/PW → *] → Contact card(s) → *</td></tr>
           <tr><td class="term">Delete All Cards</td><td>Input button (2 short beeps) → [A/PW → *] → 0 → 0 → *</td></tr>
           <tr><td class="term">Set One-Time Password</td><td>Input button (2 beeps) → [A/PW → *] → 1, # → OTP → *</td></tr>
-          <tr><td class="term">Force-Delete One-Time Password</td><td>Input button (beep) → [A/PW → *] → 1, # → 0 → 0 → *</td></tr>
+          <tr><td class="term">Force-Delete One-Time Password</td><td>Input button (2 beeps) → [A/PW → *] → 1, # → 0 → 0 → *</td></tr>
         </tbody>
       </table>
     </div>
