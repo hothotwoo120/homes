@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Taiwan &amp; Malaysia Travel Guide</title>
   <style>
+    :root {
+    --mrt-Kajang: #008640;
+    --mrt-Putrajaya: #FFD100;
+    --lrt-KelanaJaya: #c62828;
+  }
     /* Reset and set up main page vertical scrolling */
     html, body {
       margin: 0;
@@ -563,7 +568,7 @@
           >
           <div class="transit-map-caption">
             Click image to inspect full size &middot;
-            <a href="../mypage/ImageF/LRT-MRT.jpg" target="_blank" rel="noopener noreferrer">Open original</a>
+            <a href="../mypage/ImageF/LRT-MRT.PNG" target="_blank" rel="noopener noreferrer">Open original</a>
           </div>
         </div>
       </details>
@@ -621,11 +626,13 @@
         </thead>
         <tbody>
           <tr>
-            <td class="term">MRT <font color="green">Kajang Line</font></td>
+            <td class="term">MRT <span style="color: var(--mrt-Kajang);">Kajang Line</span>
+</td>
             <td>
-              Kwasa Damansara (西北 往南) &hellip;&hellip; Pusat Bandar Damansara (西) &hellip; <font color="red">Pasar Seni</font> &hellip; Bukit Bintang（東）&hellip; Tun Razak Exchange (南) &hellip; Kajang (南) <a href="https://www.mymrt.com.my/projects/kajang-line/">官網</a>
+              Kwasa Damansara (往南) &hellip; Pusat Bandar Damansara (西) &hellip; <font color="red">Pasar Seni</font> &hellip; <span style="color: var(--mrt-Putrajaya);">TRX</span>
+ &hellip; Kajang <a href="https://www.mymrt.com.my/projects/kajang-line/">官網</a>
               <details style="margin-top:8px">
-                <summary style="cursor:pointer;font-weight:600;color:#155724;">View all 29 Kajang Line stops</summary>
+                <summary style="cursor:pointer;font-weight:600;color: var(--mrt-Kajang);">View all 29 Kajang Line stops</summary>
                 <div style="margin-top:6px;font-size:16px;line-height:1.6">
                   <strong>KG04</strong> Kwasa Damansara <em>(MRT Putrajaya Line)</em> &rarr;
                   <strong>KG05</strong> Kwasa Sentral &rarr;
@@ -636,13 +643,14 @@
                   <strong>KG10</strong> Taman Tun Dr Ismail <em>(Deloitte)</em> &rarr;
                   <strong>KG12</strong> Phileo Damansara &rarr;
                   <em>(Provisional: Bukit Kiara)</em> &rarr;
-                  <strong>KG13</strong> <font color="green">Pusat Bandar Damansara</font> <em>(Pavilion Damansara Heights)</em> &rarr;
+                  <strong>KG13</strong> <font color="#008640">Pusat Bandar Damansara</font> <em>(Pavilion Damansara Heights)</em> &rarr;
                   <strong>KG14</strong> Semantan &rarr;
-                  <strong>KG15</strong> Muzium Negara <em>(KL Sentral &mdash; ERL, KTM, LRT Kelana Jaya, KL Monorail)</em> &rarr;
-                  <strong>KG16</strong> <font color="red">Pasar Seni</font> <em>(LRT Kelana Jaya Line)</em> &rarr;
+                  <strong>KG15</strong> <span style="color: var(--lrt-KelanaJaya);">Muzium Negara</span>
+                   <em>(KL Sentral &mdash; ERL, KTM, <span style="color: var(--lrt-KelanaJaya);">LRT Kelana Jaya Line</span>, KL Monorail)</em> &rarr;
+                  <strong>KG16</strong> <span style="color: var(--lrt-KelanaJaya);">Pasar Seni</span> <em>(<span style="color: var(--lrt-KelanaJaya);">LRT Kelana Jaya Line</span>)</em> &rarr;
                   <strong>KG17</strong> Merdeka <em>(Plaza Rakyat &mdash; LRT Ampang &amp; Sri Petaling Lines)</em> &rarr;
                   <strong>KG18A</strong> Bukit Bintang <em>(Pavilion Bukit Bintang &mdash; KL Monorail)</em> &rarr;
-                  <strong>KG20</strong> Tun Razak Exchange (TRX) <em>(MRT Putrajaya Line)</em> &rarr;
+                  <strong>KG20</strong> <span style="color: var(--mrt-Putrajaya);">Tun Razak Exchange (TRX) <em>(MRT Putrajaya Line)</em></span> &rarr;
                   <strong>KG21</strong> Cochrane &rarr;
                   <strong>KG22</strong> Maluri <em>(AEON &mdash; LRT Ampang Line)</em> &rarr;
                   <strong>KG23</strong> Taman Pertama &rarr;
@@ -662,15 +670,66 @@
             </td>
           </tr>
           <tr>
-            <td class="term">MRT <font color=gold>Putrajaya Line</font> </td>
-            <td>Kwasa Damansara (西北 往北) &hellip;&hellip; Dun Razak Exchange (南) &hellip; Chan Sow Lim &hellip;&hellip; Sungai Besi (南) &hellip; Putrajaya Sentral (南)</td>
-          </tr>
-          <tr>
-            <td class="term">LRT <font color="#c62828">Kelana Jaya Line</font> (KJL)</td>
+            <td class="term">MRT <span style="color: var(--mrt-Putrajaya);">Putrajaya Line</span>
+</td>
             <td>
-              Interchanges with <font color="green">MRT Kajang Line</font>, Putrajaya Lines, Ampang, Sri Petaling. <a href="https://myrapid.com.my/bus-train/rapid-kl/kelana-jaya-line/" target="_blank" rel="noopener noreferrer">官網</a>
+              Kwasa Damansara (往北) &hellip; <strong>KLCC</strong> &hellip; <font color="#008640">TRX</font>  &hellip; Sungai Besi &hellip; Putrajaya Sentral <a href="https://www.mymrt.com.my/projects/putrajaya-line/stations/" target="_blank" rel="noopener noreferrer">官網</a>
               <details style="margin-top:8px">
-                <summary style="cursor:pointer;font-weight:600;color:#c62828;">View all 37 Kelana Jaya Line stops</summary>
+                <summary style="cursor:pointer;font-weight:600;color: var(--mrt-Putrajaya);">View all 38 Putrajaya Line stops</summary>
+                <div style="margin-top:6px;font-size:16px;line-height:1.6">
+                  <strong>PY01</strong> Kwasa Damansara <em>(MRT Kajang Line)</em> &rarr;
+                  <strong>PY03</strong> Kampung Selamat &rarr;
+                  <strong>PY04</strong> Sungai Buloh <em>(KTM)</em> &rarr;
+                  <strong>PY05</strong> Damansara Damai &rarr;
+                  <strong>PY06</strong> Sri Damansara Barat &rarr;
+                  <strong>PY07</strong> Sri Damansara Sentral &rarr;
+                  <strong>PY08</strong> Sri Damansara Timur <em>(KTM: Kepong Sentral)</em> &rarr;
+                  <strong>PY09</strong> Metro Prima &rarr;
+                  <strong>PY10</strong> Kepong Baru &rarr;
+                  <strong>PY11</strong> Jinjang &rarr;
+                  <strong>PY12</strong> Sri Delima &rarr;
+                  <strong>PY13</strong> Kampung Batu <em>(KTM)</em> &rarr;
+                  <strong>PY14</strong> Kentonmen &rarr;
+                  <strong>PY15</strong> Jalan Ipoh &rarr;
+                  <strong>PY16</strong> Sentul Barat &rarr;
+                  <strong>PY17</strong> Titiwangsa <em>(LRT Ampang &amp; Sri Petaling Lines, KL Monorail, BRT)</em> &rarr;
+                  <strong>PY18</strong> Hospital Kuala Lumpur &rarr;
+                  <strong>PY19</strong> Raja Uda &rarr;
+                  <strong>PY20</strong> Ampang Park <em>(<span style="color: var(--lrt-KelanaJaya);">LRT Kelana Jaya Line</span>
+)</em> &rarr;
+                  <strong>PY21</strong> <span style="color: var(--lrt-KelanaJaya);">Persiaran KLCC</span>
+ &rarr;
+                  <strong>PY22</strong> Conlay &rarr;
+                  <strong>PY23</strong> <span style="color: var(--mrt-Kajang);">Tun Razak Exchange (TRX) <em>(MRT Kajang Line)</em> </span> &rarr;
+                  <strong>PY24</strong> Chan Sow Lin <em>(LRT Ampang &amp; Sri Petaling Lines)</em> &rarr;
+                  <strong>PY27</strong> Kuchai &rarr;
+                  <strong>PY28</strong> Taman Naga Emas &rarr;
+                  <strong>PY29</strong> Sungai Besi <em>(LRT Sri Petaling Line)</em> &rarr;
+                  <strong>PY31</strong> Serdang Raya Utara &rarr;
+                  <strong>PY32</strong> Serdang Raya Selatan &rarr;
+                  <strong>PY33</strong> Serdang Jaya &rarr;
+                  <strong>PY34</strong> UPM &rarr;
+                  <strong>PY35</strong> Taman Equine &rarr;
+                  <strong>PY36</strong> Putra Permai &rarr;
+                  <strong>PY37</strong> 16 Sierra &rarr;
+                  <strong>PY38</strong> Cyberjaya Utara &rarr;
+                  <strong>PY39</strong> Cyberjaya City Centre &rarr;
+                  <strong>PY40</strong> Putrajaya Sentral <em>(ERL KLIA Transit)</em>
+                </div>
+              </details>
+            </td>
+          </tr>
+
+
+          <tr>
+            <td class="term">LRT <span style="color: var(--lrt-KelanaJaya);">LRT Kelana Jaya Line</span>
+</td>
+            <td>
+              Interchanges with <span style="color: var(--mrt-Kajang);">MRT Kajang Line</span>
+, <span style="color: var(--mrt-Putrajaya);">MRT Putrajaya Line</span>
+, Ampang, Sri Petaling. <a href="https://myrapid.com.my/bus-train/rapid-kl/kelana-jaya-line/" target="_blank" rel="noopener noreferrer">官網</a>
+              <details style="margin-top:8px">
+                <summary style="cursor:pointer;font-weight:600;color: var(--lrt-KelanaJaya);">View all 37 Kelana Jaya Line stops</summary>
                 <div style="margin-top:6px;font-size:16px;line-height:1.6">
                   <strong>KJ1</strong> Gombak &rarr;
                   <strong>KJ2</strong> Taman Melati &rarr;
@@ -680,15 +739,17 @@
                   <strong>KJ6</strong> Jelatek &rarr;
                   <strong>KJ7</strong> Dato&rsquo; Keramat &rarr;
                   <strong>KJ8</strong> Damai &rarr;
-                  <strong>KJ9</strong> Ampang Park <em>(MRT Putrajaya Line)</em> &rarr;
-                  <strong>KJ10</strong> KLCC &rarr;
+                  <strong>KJ9</strong> Ampang Park <em>(<span style="color: var(--mrt-Putrajaya);">MRT Putrajaya Line</span>
+)</em> &rarr;
+                  <strong>KJ10</strong> <span style="color: var(--mrt-Putrajaya);">KLCC</span>
+ &rarr;
                   <strong>KJ11</strong> Kampung Baru &rarr;
                   <strong>KJ12</strong> Dang Wangi <em>(KL Monorail: Bukit Nanas)</em> &rarr;
                   <strong>KJ13</strong> Masjid Jamek <em>(LRT Ampang &amp; Sri Petaling Lines)</em> &rarr;
-                  <strong>KJ14</strong> <font color="green">Pasar Seni</font> <em>(MRT <font color="green"><strong>Kajang Line</strong></font>)</em> &rarr;
-                  <strong>KJ15</strong> KL Sentral <em>(ERL KLIA Ekspres/Transit, KTM, KL Monorail, MRT Kajang Line: Muzium Negara)</em> &rarr;
+                  <strong>KJ14</strong> <span style="color: var(--mrt-Kajang);">Pasar Seni <em>(MRT Kajang Line)</em></span> &rarr;
+                  <strong>KJ15</strong> KL Sentral <em>(ERL KLIA Ekspres/Transit, KTM, KL Monorail, <span style="color: var(--mrt-Kajang);">MRT Kajang Line: Muzium Negara</span>)</em> &rarr;
                   <strong>KJ16</strong> Bangsar &rarr;
-                  <strong>KJ17</strong> <font color="red">Abdullah Hukum</font> <em>(KTM &mdash; <font color="red">Eco City / Mid Valley</font>)</em> &rarr;
+                  <strong>KJ17</strong> <span style="color: var(--lrt-KelanaJaya);">Abdullah Hukum <em>(Eco City / Mid Valley)</em></span> &rarr;
                   <strong>KJ18</strong> Kerinchi &rarr;
                   <strong>KJ19</strong> Universiti &rarr;
                   <strong>KJ20</strong> Taman Jaya &rarr;
