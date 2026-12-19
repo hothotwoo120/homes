@@ -199,6 +199,78 @@
         gap: 18px;
       }
     }
+
+    .transit-map-details {
+      margin: 12px 0 18px;
+      border: 1px solid #d4d9df;
+      border-radius: 6px;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    .transit-map-summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-weight: 600;
+      color: #1b365d;
+      background-color: #f4f7f5;
+      list-style: none;
+    }
+
+    .transit-map-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .transit-map-frame {
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .transit-map-img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: 520px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      cursor: zoom-in;
+    }
+
+    .transit-map-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #555555;
+      text-align: right;
+    }
+
+    /* Optional modal for full-resolution inspection */
+    .transit-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.82);
+      padding: 24px;
+      box-sizing: border-box;
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .transit-modal.is-open {
+      display: flex;
+    }
+
+    .transit-modal img {
+      max-width: 95vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      cursor: zoom-out;
+    }
   </style>
 </head>
 <body>
@@ -478,8 +550,23 @@
         <li><strong>MRT :</strong> <a href="https://www.mymrt.com.my/projects/travel-with-mrt/">官方網站</a>， Look For "DOWNLOAD PDF" below the map</li>
       </ul>
 
-      <h3>LRT Kelana Jaya Line (KJL)</h3>
-      <p>Check <a href="https://myrapid.com.my/bus-train/rapid-kl/kelana-jaya-line/" target="_blank" rel="noopener noreferrer">MyRapid KJL</a> for current train frequency, operating hours, and service status.</p>
+      <h2>MRT LRT Map</h2>
+
+      <details class="transit-map-details">
+        <summary class="transit-map-summary">Klang Valley Integrated Transit Map (Expand)</summary>
+        <div class="transit-map-frame">
+          <img
+            src="../ImageF/KLLRTMRT.jpg"
+            alt="Klang Valley Integrated Transit Map (Rapid KL)"
+            class="transit-map-img"
+            onclick="openTransitMapModal(this.src, this.alt)"
+          >
+          <div class="transit-map-caption">
+            Click image to inspect full size &middot;
+            <a href="../ImageF/KLLRTMRT.jpg" target="_blank" rel="noopener noreferrer">Open original</a>
+          </div>
+        </div>
+      </details>
 
       <h3>Rapid KL On-Demand (Van Shuttle)</h3>
       <p>App-booked shared van service connecting neighborhoods and first-/last-mile stops to nearby LRT, MRT, and KTM transit hubs.</p>
@@ -690,5 +777,25 @@
     </address>
   </div>
 
+  <!-- transitMapModal Markup -->
+  <div id="transitMapModal" class="transit-modal" onclick="closeTransitMapModal(event)">
+    <img id="transitMapModalImg" src="" alt="">
+  </div>
+
+  <script>
+    function openTransitMapModal(src, alt) {
+      const modal = document.getElementById('transitMapModal');
+      const img = document.getElementById('transitMapModalImg');
+      img.src = src;
+      img.alt = alt;
+      modal.classList.add('is-open');
+    }
+
+    function closeTransitMapModal(event) {
+      if (event.target.id === 'transitMapModal' || event.target.tagName === 'IMG') {
+        document.getElementById('transitMapModal').classList.remove('is-open');
+      }
+    }
+  </script>
 </body>
 </html>
